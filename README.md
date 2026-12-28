@@ -6,62 +6,7 @@
 
 生成一份离线 HTML 报告，**每条建议都能点回原图**。
 
-[快速开始](#start)　·　[看报告示例](#sample)　·　[English ↓](#english)
-
-<br>
-
-### 每月 20 美元，能做几份调研报告？
-
-![报告节选。ChatGPT Plus 列出可用功能，Google AI Pro 标出云存储容量，Manus Pro 提供多档积分。](assets/report-local/plans.png)
-
-三家月费相近。ChatGPT 列功能，Gemini 写明云存储容量，Manus 让你选积分。
-
-如果你正准备买 Manus，可能还想问一句。
-
-> 每周写两份报告，一个月 4,000 积分够吗？
-
-页面写了每月有多少积分，却没说做一份报告大概要用多少。
-
-**先试一个改动。** 根据实际使用记录，在积分旁标出做一份典型报告大约要用多少积分。
-
-**怎么知道有没有用？** 给两组人同一份工作计划，只让一组看到示例。比较两组中一次就选对最低够用档的人数占比。
-
-<br>
-
-<a id="start"></a>
-
-## 快速开始
-
-**先安装 Skill**
-
-- **电脑端**　[下载完整项目](https://github.com/cathyzhang0905/mobbin-competitor-research/archive/refs/heads/main.zip)，解压后打开 `使用指南.html`，选择你的 AI 工具。也可以[按命令安装](#setup)。
-- **网页端**　如果支持导入 Skill，直接[下载压缩包](https://github.com/cathyzhang0905/mobbin-competitor-research/raw/refs/heads/main/downloads/mobbin-competitor-research.zip)并导入。
-
-**再选一种方式找图**
-
-- **用自己的截图**　按产品、平台和版本分组，隐去个人信息。有操作记录的话，标出点了哪里或对应的录屏时间。无需 Mobbin 账号。
-- **让 AI 去 Mobbin 找图**　按[官方连接指南](https://docs.mobbin.com/mcp/clients/overview)在 AI 工具中连接 Mobbin MCP，用自己的 Mobbin 账号授权。安装 Skill 不会自动登录。
-
-**复制这段话，试一次调研**
-
-```text
-用 mobbin-competitor-research 分析我上传的三组会员页截图。
-我们的产品按积分收费，用户每周要做两份报告。
-对比三家怎么解释用量。只改一处，你会改哪里？
-请给出原图、理由和验证方法，生成一份中文 HTML 报告。
-```
-
-<details>
-<summary><b>已连接 Mobbin？直接复制这条指令</b></summary>
-
-```text
-用 mobbin-competitor-research，通过我授权的 Mobbin 进行普通搜索，
-对比 ChatGPT、Gemini 和 Manus 网页端的个人会员页。
-我们按积分收费。怎么让每周做两份报告的用户看懂哪档够用？
-给一条建议，标出对应截图和验证方法。找不到的页面请注明。
-```
-
-</details>
+[报告示例](#sample)　·　[快速开始](#start)　·　[English ↓](#english)
 
 <br>
 
@@ -69,9 +14,9 @@
 
 ## 报告示例 · 10 款 AI 产品怎么引导用户升级？
 
-从用户第一次看到会员入口，到付款后能否继续原任务。展开下面四节，查看报告节选。
+从第一次看到升级入口，到付款后能否继续原任务，这份报告对比了 10 款 AI 产品的会员购买流程。
 
-<details>
+<details open>
 <summary><b>01　调研结论　｜　额度用完时，先告诉用户什么？</b></summary>
 
 ![报告开头的建议和流程图，从发现会员入口到确认能否继续任务。](assets/report-local/overview.png)
@@ -110,6 +55,43 @@ ElevenLabs Starter 首月 1 美元，之后每月 6 美元。Suno Pro 年付折�
 </details>
 
 **资料来源**　32 张图中，16 张来自官网或官方示例，16 张来自 Mobbin 的历史 iOS 记录。价格采集于 2026 年 12 月 27–28 日。未实际付款，没有转化数据。设计原因是推测，文中的测试尚未执行。
+
+<br>
+
+<a id="start"></a>
+
+## 快速开始
+
+**先安装 Skill**
+
+- **电脑端**　[下载完整项目](https://github.com/cathyzhang0905/mobbin-competitor-research/archive/refs/heads/main.zip)，解压后打开 `使用指南.html`，选择你的 AI 工具。也可以[按命令安装](#setup)。
+- **网页端**　如果支持导入 Skill，直接[下载压缩包](https://github.com/cathyzhang0905/mobbin-competitor-research/raw/refs/heads/main/downloads/mobbin-competitor-research.zip)并导入。
+
+**再选一种方式找图**
+
+- **用自己的截图**　按产品、平台和版本分组，隐去个人信息。有操作记录的话，标出点了哪里或对应的录屏时间。无需 Mobbin 账号。
+- **让 AI 去 Mobbin 找图**　按[官方连接指南](https://docs.mobbin.com/mcp/clients/overview)在 AI 工具中连接 Mobbin MCP，用自己的 Mobbin 账号授权。安装 Skill 不会自动登录。
+
+**复制这段话，试一次调研**
+
+```text
+用 mobbin-competitor-research 分析我上传的三组会员页截图。
+我们的产品按积分收费，用户每周要做两份报告。
+对比三家怎么解释用量。只改一处，你会改哪里？
+请给出原图、理由和验证方法，生成一份中文 HTML 报告。
+```
+
+<details>
+<summary><b>已连接 Mobbin？直接复制这条指令</b></summary>
+
+```text
+用 mobbin-competitor-research，通过我授权的 Mobbin 进行普通搜索，
+对比 ChatGPT、Gemini 和 Manus 网页端的个人会员页。
+我们按积分收费。怎么让每周做两份报告的用户看懂哪档够用？
+给一条建议，标出对应截图和验证方法。找不到的页面请注明。
+```
+
+</details>
 
 <br>
 
@@ -246,72 +228,17 @@ Compare how competing products handle the same decision. Use Mobbin or your own 
 
 Get one offline HTML report. **Every recommendation links back to the original screens.**
 
-[Quick start](#start-en)　·　[Sample report](#sample-en)　·　[中文 ↑](#zh)
-
-<br>
-
-### How many research reports will $20 a month cover?
-
-![ChatGPT Plus lists features, Google AI Pro includes storage and Manus Pro offers a choice of credit allowances.](assets/report-local/plans.png)
-
-ChatGPT lists the tasks you can do. Gemini includes cloud storage. Manus lets you pick a monthly credit allowance.
-
-Now imagine you’re buying a plan for research.
-
-> I write two reports a week. Will 4,000 credits last me the month?
-
-The screenshot alone can’t answer that.
-
-**What to change.** Show the typical credit cost of a report next to the monthly allowance. Base the estimate on actual usage.
-
-**How to test it.** Give two groups the same workload, but show the example to only one group. Which group picks the cheapest suitable plan more often on the first try?
-
-<br>
-
-<a id="start-en"></a>
-
-## Quick start
-
-**Install the skill**
-
-- **Desktop**　[Download the project](https://github.com/cathyzhang0905/mobbin-competitor-research/archive/refs/heads/main.zip), unzip it and open `使用指南.html`. Select English and choose your tool, or use the [install commands](#setup-en).
-- **Web**　If your app accepts skill imports, [download the skill ZIP](https://github.com/cathyzhang0905/mobbin-competitor-research/raw/refs/heads/main/downloads/mobbin-competitor-research.zip) and import it.
-
-**Choose a source**
-
-- **Your own screenshots**　Remove private information and group screens by product, platform and version. Include action notes or recording timestamps if available. No Mobbin account required.
-- **Mobbin**　Follow the [official setup guide](https://docs.mobbin.com/mcp/clients/overview) to connect Mobbin MCP to your AI tool. Sign in with your own account. Installing this skill alone won’t sign you in.
-
-**Run your first study**
-
-```text
-Use mobbin-competitor-research to review the three sets of plan screens I attached.
-We charge by the credit. Our customers write two reports a week.
-How does each product explain usage? If we change one thing, what should it be?
-Give me an HTML report in English with the screens, your reasoning and a test.
-```
-
-<details>
-<summary><b>Already connected to Mobbin? Copy this prompt instead</b></summary>
-
-```text
-Use mobbin-competitor-research with standard search on my connected Mobbin account.
-Compare individual plans on the ChatGPT, Gemini and Manus websites.
-We charge by the credit. How could someone writing two reports a week choose a plan?
-Recommend one change, cite the screens and suggest a test. Flag missing screens.
-```
-
-</details>
+[Sample report](#sample-en)　·　[Quick start](#start-en)　·　[中文 ↑](#zh)
 
 <br>
 
 <a id="sample-en"></a>
 
-## Inside a study of 10 AI subscriptions
+## Sample report · How 10 AI products guide users to upgrade
 
-Follow the upgrade decision from the first prompt to the moment someone tries to resume a task after payment. Expand each section for an excerpt from the Chinese report.
+This sample from the Chinese report compares how 10 AI products guide people from the first upgrade prompt back to their task after payment.
 
-<details>
+<details open>
 <summary><b>01　Findings · What should a usage limit message say first?</b></summary>
 
 ![Opening recommendation and the decisions between finding an upgrade and resuming a task.](assets/report-local/overview.png)
@@ -350,6 +277,43 @@ Select a figure reference to inspect the screen and its source. ChatGPT’s iOS 
 </details>
 
 **Sources**　The 32 screens include 16 official pages or examples and 16 historical iOS captures from Mobbin. Prices reflect December 27–28, 2026. No purchases were made and no conversion data was available. Design explanations are hypotheses to test.
+
+<br>
+
+<a id="start-en"></a>
+
+## Quick start
+
+**Install the skill**
+
+- **Desktop**　[Download the project](https://github.com/cathyzhang0905/mobbin-competitor-research/archive/refs/heads/main.zip), unzip it and open `使用指南.html`. Select English and choose your tool, or use the [install commands](#setup-en).
+- **Web**　If your app accepts skill imports, [download the skill ZIP](https://github.com/cathyzhang0905/mobbin-competitor-research/raw/refs/heads/main/downloads/mobbin-competitor-research.zip) and import it.
+
+**Choose a source**
+
+- **Your own screenshots**　Remove private information and group screens by product, platform and version. Include action notes or recording timestamps if available. No Mobbin account required.
+- **Mobbin**　Follow the [official setup guide](https://docs.mobbin.com/mcp/clients/overview) to connect Mobbin MCP to your AI tool. Sign in with your own account. Installing this skill alone won’t sign you in.
+
+**Run your first study**
+
+```text
+Use mobbin-competitor-research to review the three sets of plan screens I attached.
+We charge by the credit. Our customers write two reports a week.
+How does each product explain usage? If we change one thing, what should it be?
+Give me an HTML report in English with the screens, your reasoning and a test.
+```
+
+<details>
+<summary><b>Already connected to Mobbin? Copy this prompt instead</b></summary>
+
+```text
+Use mobbin-competitor-research with standard search on my connected Mobbin account.
+Compare individual plans on the ChatGPT, Gemini and Manus websites.
+We charge by the credit. How could someone writing two reports a week choose a plan?
+Recommend one change, cite the screens and suggest a test. Flag missing screens.
+```
+
+</details>
 
 <br>
 
