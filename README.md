@@ -90,13 +90,13 @@
 </details>
 
 <details>
-<summary><b>03　设计分析　｜　为什么加购有按钮，升级却只有一行字？</b></summary>
+<summary><b>03　设计分析　｜　首月优惠和年付折算，今天到底扣多少？</b></summary>
 
-![旧版 Perplexity 的积分用尽界面，附两种可能的解释及验证方法。](assets/report-local/why.png)
+![ElevenLabs 把首月价和续费价放在一起，Suno 在年付月均价下方标出全年总额。](assets/report-local/why.png)
 
-突出加购，可能方便只差一次用量的人，也可能只是让按钮更容易被点到。经常超额的人还可能错过成本更低的升档方案。
+ElevenLabs Starter 首月 1 美元，之后每月 6 美元。Suno Pro 年付折合每月 1,200 日元，一次要付 14,400 日元。
 
-让两种选择同样醒目，再对比用户第一次点哪里、最终花了多少钱、有没有完成任务。只看点击率，分不清这两种解释。
+用户可能只记住首月优惠，也可能把月均价当成本次扣款。付款前请他们回答两个问题。今天要付多少？下次什么时候扣款，扣多少？
 
 </details>
 
@@ -330,13 +330,13 @@ Match the market and billing period before comparing benefits. Keep the monthly 
 </details>
 
 <details>
-<summary><b>03　Design analysis · Why is “Add credits” more prominent than “Upgrade”?</b></summary>
+<summary><b>03　Design analysis · What do I pay today, and what will I pay at renewal?</b></summary>
 
-![Two explanations for the prominent Add credits button in an older version of Perplexity, with a test to distinguish them.](assets/report-local/why.png)
+![ElevenLabs shows the renewal price below the introductory offer. Suno shows the full annual charge below its monthly equivalent.](assets/report-local/why.png)
 
-A prominent button might help someone who needs one more run. It might simply attract the first click. Frequent users could miss a cheaper upgrade.
+ElevenLabs Starter costs $1 for the first month and $6 a month after that. Suno Pro shows ¥1,200 per month on the annual plan, with ¥14,400 due upfront.
 
-Give both options equal prominence in a second version. Track the first click, total spend and task completion. Clicks alone can’t distinguish the two explanations.
+Can people spot the renewal price and tell a monthly equivalent from the actual charge? Before checkout, ask how much they’ll pay today, when they’ll be billed again and how much they’ll owe.
 
 </details>
 
