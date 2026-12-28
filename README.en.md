@@ -1,95 +1,97 @@
 <h1 align="center">Mobbin Competitive UI Research</h1>
 
-<p align="center"><strong>Compare product flows with Mobbin or your own screenshots.<br>Get a design recommendation and trace each finding to its source.</strong></p>
+<p align="center"><strong>Ask a product question. Compare flows with Mobbin or your own screenshots.<br>Trace recommendations to the original screens in one Chinese HTML report.</strong></p>
 
-<p align="center">Codex · Claude Code　｜　One offline HTML report in Chinese　｜　<a href="README.md">中文</a></p>
+<p align="center"><a href="README.md">中文</a> · <a href="#report-preview">Preview</a> · <a href="#quick-setup">Choose a tool</a> · <a href="#examples">Prompts</a> · <a href="#faq">FAQ</a></p>
 
-<p align="center"><a href="#quick-start">Quick start</a> · <a href="#report-structure">Report</a> · <a href="#examples">Examples</a> · <a href="#official-mobbin-skills">Official skills</a> · <a href="#installation-and-faq">Install &amp; FAQ</a></p>
+## Report preview
 
-![Illustrated Chinese report on subscription flows. Compare entry points, benefits, billing cycles, and the return to the original task after purchase.](assets/report-preview.svg)
+**When users reach the free limit, should the upgrade prompt show the reset time?**
 
-## Quick start
+[![Fictional example in Chinese. Follow a recommendation to a comparison, then open a source screen.](assets/report-preview.svg)](https://github.com/cathyzhang0905/mobbin-competitor-research/raw/refs/heads/main/demo.html)
 
-You need Codex or Claude Code, Python 3.10+, and ffmpeg. You can try the skill without installing it globally.
+**See the result**　[Download the demo](https://github.com/cathyzhang0905/mobbin-competitor-research/raw/refs/heads/main/demo.html) and open it in a browser. Select 提示文案 to compare two fictional products, then click a detail to inspect the full screen.
 
-**1. Open the project**
+**Try your own question**　[Download the project](https://github.com/cathyzhang0905/mobbin-competitor-research/archive/refs/heads/main.zip), unzip it, and open `使用指南.html`. Choose English, select your tool, and copy the generated prompt.
 
-[Download the ZIP](https://github.com/cathyzhang0905/mobbin-competitor-research/archive/refs/heads/main.zip) and extract it. In your AI tool, open the folder containing both `使用指南.html` and `mobbin-competitor-research/`.
+## Key features
 
-**2. Choose a source**
-
-| Source | What to prepare |
+| Four sections in one report | What you can do |
 | --- | --- |
-| Your screenshots | No Mobbin account required. Create a folder called `素材`. Save one plan screen per product on the same platform, for example `素材/App A (iOS)/01.png` and `素材/App B (iOS)/01.png`. |
-| Mobbin | Connect and authorize [Mobbin MCP](https://docs.mobbin.com/mcp/introduction) in your AI tool using an eligible account. |
+| **01 Findings** | Choose a test, review its assumptions and success criteria, and see when to stop. Follow a clickable flowchart for ordered tasks. |
+| **02 Comparison** | Compare the same step across web, desktop, and mobile. Filter tables together when they cover the same four or more products. |
+| **03 Design analysis** | Inspect details side by side. See where each approach fits and which explanations remain hypotheses. |
+| **04 Product flows** | Check full screens, wording, sources, and missing steps. Keep versions, platforms, and sessions separate. |
 
-**3. Run your first comparison**
+## Quick setup
 
-Paste the prompt below for local screenshots or jump to the [Mobbin example](#find-upgrade-entry-points-with-mobbin).
+### Online
 
-```text
-Read mobbin-competitor-research/SKILL.md first. Use only the screens in 素材. Do not search online.
-We’re designing a subscription page for an AI assistant. How does each product explain what an upgrade unlocks?
-Compare benefits, pricing, and purchase buttons. Recommend one change and how to test it.
-Deliver one Chinese HTML report with links from findings to the original screens.
+[ChatGPT](https://help.openai.com/en/articles/20001066-skills-in-chatgpt) · [Claude (Web)](https://support.claude.com/en/articles/12512180-use-skills-in-claude) · [Manus](https://help.manus.im/en/articles/14753565-how-to-share-and-use-skills-in-manus)
+
+[Download the skill-only ZIP](https://github.com/cathyzhang0905/mobbin-competitor-research/raw/refs/heads/main/downloads/mobbin-competitor-research.zip). Follow your platform’s instructions above, enable the skill, and attach redacted screens. Claude on the web requires code execution. Manus accepts ZIP uploads. For ChatGPT, check that your workspace allows skill uploads and accepts this format.
+
+The environment needs access to the skill scripts, image input, Python 3.10+, and HTML file export. Screenshot import requires ffmpeg or Pillow. Web clients have not been individually tested. Use a local project if any requirement is missing.
+
+### Local project
+
+Codex · Claude Code · Cursor · GitHub Copilot (VS Code) · Kimi Code CLI · OpenCode · Qwen Code · Antigravity IDE · Kiro IDE
+
+[Download and unzip the project](https://github.com/cathyzhang0905/mobbin-competitor-research/archive/refs/heads/main.zip). **For a first run**, open the folder containing `使用指南.html` in one of the tools above and ask it to read `mobbin-competitor-research/SKILL.md` first. For screenshot import use Python 3.10+ and either ffmpeg or Pillow. Choose a vision-capable model and allow project scripts.
+
+<details>
+<summary>Install in another project · Commands and paths for 9 tools</summary>
+
+Run this command from the extracted folder. Replace `cursor` with the installer ID and provide an existing project root. The installer copies only skill files and refuses to overwrite a different version.
+
+```bash
+python3 install.py cursor --project "/path/to/project"
 ```
 
-**Check the result**　Open the generated `index.html` in a browser. Follow a finding to the analysis, then select a detail to check the full screen and source.
-
-## Report structure
-
-Each report has four sections. When the evidence supports an ordered sequence, the first section includes a clickable flowchart.
-
-| Section | Question | Subscription example |
+| Tool and official docs | Installer ID | Project directory |
 | --- | --- | --- |
-| 01 调研结论 · Findings | What should we test first? | Test a revised upgrade prompt. Do more people resume the original task after purchase? |
-| 02 竞品对比 · Comparison | Where do products differ? | Compare entry points, prices, and billing cycles separately for web, iOS, and Android. |
-| 03 设计分析 · Design analysis | What might explain a design choice? | Compare an upgrade in Settings with a prompt at the usage limit and consider the trade-offs. |
-| 04 竞品完整流程 · Product flows | Which screen supports the claim? | Review full screens, wording, sources, and missing steps by product, platform, and version. |
+| [Codex](https://developers.openai.com/codex/skills/) | `codex` | `.agents/skills/` |
+| [Claude Code](https://code.claude.com/docs/en/skills) | `claude-code` | `.claude/skills/` |
+| [Cursor](https://cursor.com/docs/context/skills) | `cursor` | `.cursor/skills/` |
+| [GitHub Copilot (VS Code)](https://code.visualstudio.com/docs/agent-customization/agent-skills) | `copilot` | `.github/skills/` |
+| [Kimi Code CLI](https://www.kimi.com/code/docs/en/kimi-code-cli/customization/skills) | `kimi` | `.agents/skills/` |
+| [OpenCode](https://opencode.ai/docs/migrate-v1/) | `opencode` | `.opencode/skills/` |
+| [Qwen Code](https://qwenlm.github.io/qwen-code-docs/en/users/features/skills/) | `qwen` | `.qwen/skills/` |
+| [Antigravity IDE](https://antigravity.google/docs/skills/?tab=ide) | `antigravity` | `.agents/skills/` |
+| [Kiro IDE](https://kiro.dev/docs/skills/) | `kiro` | `.kiro/skills/` |
+
+Alternatively, copy the entire [mobbin-competitor-research](mobbin-competitor-research/) folder into the listed directory. Reopen your project and request the skill by name. For Kimi Code CLI, use the Git project root. The table covers project installation. Full research runs have not been tested in every client.
+
+</details>
 
 ## Examples
 
-### Find upgrade entry points with Mobbin
+**Your own screens**　Attach labeled screenshots online or organize local images as `素材/App name (platform)/01.png`.
 
 ```text
-Read mobbin-competitor-research/SKILL.md first. Use only authorized standard Mobbin search.
-Compare ChatGPT, Claude, and Grok. Keep web and iOS separate.
-Where do people find upgrades by choice? What appears when they hit the free limit?
-Explain the trade-offs with screenshots. Flag missing screens and keep versions separate.
+Use mobbin-competitor-research with only the screenshots I provide. Do not search online.
+Should our AI assistant show the reset time when users hit their free limit?
+Compare messages and visible actions. Recommend a test and deliver one Chinese HTML report linked to the screens.
 ```
 
-### Ask a different product question
+**Mobbin search**　[Connect and authorize Mobbin MCP](https://docs.mobbin.com/mcp/clients/overview) separately. Installing the skill does not grant Mobbin access.
 
-Open the downloaded `使用指南.html` in a browser and select **English**. Choose a topic, tool, and sources. Copy the prompt into your AI tool.
-
-| Decision | Example question |
-| --- | --- |
-| Set subscription prices | Compare monthly and annual plans, trials, and renewals across 10 AI products. Where is the actual charge easiest to understand? |
-| Handle an empty search | Should users edit the query or see alternatives first? Compare query retention and retry actions. |
-| Start a first project | Do new users see a blank page or templates first? Can they skip the choice and return to it? |
+```text
+Use mobbin-competitor-research with authorized standard Mobbin search only.
+Compare ChatGPT, Claude, and Grok on web and iOS separately.
+Where do users see upgrades when looking for plans or hitting a usage limit? Flag gaps and keep versions separate.
+```
 
 ## Official Mobbin skills
 
-| Task | Where to start |
-| --- | --- |
-| Find a screen or flow, or redesign an existing interface using references | [Official Mobbin skills](https://github.com/mobbin/skills) |
-| Compare products around one decision and deliver a report with screenshots, trade-offs, and a proposed test | This project, `mobbin-competitor-research` |
+Try the [official Mobbin skills](https://github.com/mobbin/skills) for references, flow searches, and redesigns. This independent project helps PMs and designers compare products, explain trade-offs, and plan a test in a single report. You can use your own screenshots alone.
 
-This is an independent skill. Use your own screenshots or connect Mobbin for search.
+## FAQ
 
-## Installation and FAQ
+**Can one screen prove a sequence?** It documents one visible state. Include before and after views from the same session and version.
 
-**Reuse across projects**　Copy the entire [mobbin-competitor-research](mobbin-competitor-research/) folder into the appropriate skills directory. Back up any existing copy, then start a new session and request the skill by name.
+**Can past screens confirm current prices or conversion?** Check dated official sources in the relevant market for prices. Conversion claims need measured outcomes.
 
-| Tool | Path after installation |
-| --- | --- |
-| Codex | `~/.agents/skills/mobbin-competitor-research/SKILL.md` |
-| Claude Code | `~/.claude/skills/mobbin-competitor-research/SKILL.md` |
+**Can I share reports?** Reports embed full screens. Redact sensitive information before sending images to a model. Check permissions and redactions before sharing. Keep real screenshots, caches, and reports out of Git.
 
-**Can one screenshot establish a flow?** One screen documents one state. Number before and after shots from the same session in order. Keep platforms and versions in separate folders.
-
-**Can a screenshot verify current prices or conversion?** Historical screens show past UI. Allow access to official sites and app stores in your region for dated pricing checks. Design intent is a hypothesis. Conversion claims require measured outcomes.
-
-**Can I share a report?** Reports embed full screenshots. Redact sensitive details before sending anything to an AI tool and check permissions before sharing. Keep screenshots, caches, and reports out of Git.
-
-[Skill instructions](mobbin-competitor-research/SKILL.md) · [Report schema](mobbin-competitor-research/references/report.md) · [Mobbin search](mobbin-competitor-research/references/mobbin.md) · [Tests](tests/test_report.py)
+[Skill](mobbin-competitor-research/SKILL.md) · [Schema](mobbin-competitor-research/references/report.md) · [Search](mobbin-competitor-research/references/mobbin.md) · [Tests](tests/)

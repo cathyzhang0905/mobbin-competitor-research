@@ -1,5 +1,5 @@
 """report.py add <输出文件夹> <截图文件夹> | fetch <输出文件夹> | build <输出文件夹>
-只用 Python 自带库；拼图、压缩、打码需要 ffmpeg，HEIC 转换需要 macOS 的 sips。"""
+截图导入和打码使用 ffmpeg 或 Pillow。拼图需要 ffmpeg。"""
 import urllib.error
 import sys, os, json, hashlib, re, base64, subprocess, urllib.request, shutil
 from concurrent.futures import ThreadPoolExecutor
@@ -46,14 +46,36 @@ def add():
     if not new: sys.exit('没有新的截图（支持 png、jpg、webp、heic；每家一个子文件夹）')
     with open(pj, 'w', encoding='utf-8') as w: json.dump(picks, w, ensure_ascii=False, indent=1)
 
+def pillow_jpeg(src, dst, masks=()):
+    """无 ffmpeg 时逐图导入。只重绘像素，遮挡后再输出，不保留原图元数据。"""
+    try:
+        from PIL import Image, ImageOps, ImageDraw
+    except ImportError:
+        sys.exit('导入截图或打码需要 ffmpeg 或 Pillow，请启用其中一个。')
+    import math
+    try:
+        with Image.open(src, formats=['PNG', 'JPEG', 'WEBP']) as image:
+            rgba = ImageOps.exif_transpose(image).convert('RGBA')
+            canvas = Image.new('RGB', rgba.size, 'white')
+            canvas.paste(rgba, mask=rgba.getchannel('A'))
+        w, h = canvas.size
+        draw = ImageDraw.Draw(canvas)
+        for x, y, width, height in masks:
+            draw.rectangle((math.floor(x*w/100), math.floor(y*h/100),
+                            math.ceil((x+width)*w/100)-1, math.ceil((y+height)*h/100)-1),
+                           fill='gray')
+        canvas.save(dst, 'JPEG', quality=94)
+    except (OSError, Image.DecompressionBombError) as error:
+        raise ValueError('无法处理图片，请改用标准 PNG 或 JPEG：' + src) from error
+
 def own(src, dst):
     '''转成 jpg，去掉拍摄地点等附加信息，原图不动。'''
-    if not FF: sys.exit('用自己的截图需要先装 ffmpeg')
     if not os.path.exists(src): raise ValueError('原图不在了：' + src)
     use = src
     if src.lower().endswith(('.heic', '.heif')) and shutil.which('sips'):
         use = os.path.join(SH, os.path.basename(dst))   # 放 sheets/，拼图前会清掉
         subprocess.run(['sips', '-s', 'format', 'jpeg', src, '--out', use], check=True, capture_output=True)
+    if not FF: return pillow_jpeg(use, dst)
     p = subprocess.run([FF, '-v', 'error', '-y', '-i', use, '-map_metadata', '-1', '-frames:v', '1', '-q:v', '2', dst], capture_output=True, text=True)
     if p.returncode: raise ValueError('打不开这张图：' + src)
 
@@ -224,7 +246,6 @@ def build():
             if not re.fullmatch(r'[a-z0-9-]+', m) or not path(m): e.append(f'图不存在：{m}')
             for z in s.get('mask', []):
                 if len(z) != 4 or not all(isinstance(v, (int, float)) and 0 <= v <= 100 for v in z) or not z[2] or not z[3] or z[0]+z[2]>100 or z[1]+z[3]>100: e.append(f'{m}：mask 写成 [左, 上, 宽, 高]，都是 0–100 的百分比')
-            if s.get('mask') and not FF: e.append('打码需要 ffmpeg')
             if not s.get('o') or not (s.get('change') or s.get('z')): e.append(f'{m}：缺原文或中文说明')
     def check_refs(refs, context, row=None, compare=False):
         if not isinstance(refs, list) or not refs or not all(isinstance(m,str) for m in refs):
@@ -372,6 +393,11 @@ def build():
             t = os.path.join(SH, m + '.small.jpg')
             subprocess.run([FF, '-v', 'error', '-y', '-i', f, '-map_metadata', '-1', '-vf', f"scale='min(1440,iw)':-2{box}", '-frames:v', '1', '-q:v', '4', t], check=True)
             b = open(t, 'rb').read(); os.remove(t); return 'data:image/jpeg;base64,' + base64.b64encode(b).decode()
+        if mask:
+            from io import BytesIO
+            masked = BytesIO()
+            pillow_jpeg(f, masked, mask)
+            return 'data:image/jpeg;base64,' + base64.b64encode(masked.getvalue()).decode()
         return 'data:image/jpeg;base64,' + base64.b64encode(open(f, 'rb').read()).decode()
     from layout import render
     doc = render(r, label, prod, data)

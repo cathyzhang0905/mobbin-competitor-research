@@ -1,95 +1,97 @@
 <h1 align="center">Mobbin 竞品 UI 调研</h1>
 
-<p align="center"><strong>用 Mobbin 或自有截图对比多款产品的交互流程。<br>给出设计建议，点开结论就能查回原图。</strong></p>
+<p align="center"><strong>告诉 AI 你要做的产品决策。它会用 Mobbin 或你的截图对比各家的做法，<br>生成一份中文 HTML 报告，点开建议就能查到对应原图。</strong></p>
 
-<p align="center">Codex · Claude Code ｜ 中文 HTML ｜ <a href="README.en.md">English</a></p>
+<p align="center"><a href="README.en.md">English</a>　·　<a href="#报告预览">看效果</a>　·　<a href="#快速安装">选工具</a>　·　<a href="#使用示例">复制指令</a>　·　<a href="#常见问题">常见问题</a></p>
 
-<p align="center"><a href="#快速开始">快速开始</a> · <a href="#报告结构">报告结构</a> · <a href="#调研示例">示例</a> · <a href="#与官方技能的区别">官方对比</a> · <a href="#安装与常见问题">安装与问答</a></p>
+## 报告预览
 
-![会员调研报告示意。沿着购买入口、套餐权益、计费周期、付款后继续任务四步，查看设计分析和原图。](assets/report-preview.svg)
+**免费额度用完时，升级按钮旁要不要写明恢复时间？**
 
-## 快速开始
+[![虚构示例。查看建议、对比两个产品的文案，再点回对应界面。](assets/report-preview.svg)](https://github.com/cathyzhang0905/mobbin-competitor-research/raw/refs/heads/main/demo.html)
 
-你需要 Codex 或 Claude Code、Python 3.10+ 和 ffmpeg。首次试用无需全局安装。
+**先看报告**　[下载示例报告](https://github.com/cathyzhang0905/mobbin-competitor-research/raw/refs/heads/main/demo.html)，用浏览器打开。点「提示文案」看两款虚构产品的设计差异，再点图核对依据。
 
-**1. 打开项目**
+**自己试一次**　[下载完整项目](https://github.com/cathyzhang0905/mobbin-competitor-research/archive/refs/heads/main.zip)，解压后打开 `使用指南.html`，选工具、写问题、复制指令。
 
-[下载 ZIP](https://github.com/cathyzhang0905/mobbin-competitor-research/archive/refs/heads/main.zip) 并解压。在 AI 工具里打开能看到 `使用指南.html` 和 `mobbin-competitor-research/` 的那一层目录。
+## 核心能力
 
-**2. 选择资料来源**
-
-| 来源 | 准备什么 |
+| 一份报告，固定四节 | 可以用它做什么 |
 | --- | --- |
-| 自己的截图 | 无需 Mobbin 账号。新建 `素材` 文件夹。选两款产品，各放一张同平台的会员页截图，如 `素材/产品甲（iOS）/01.png` 和 `素材/产品乙（iOS）/01.png`。 |
-| Mobbin | 用有权限的账号在 AI 工具中连接并授权 [Mobbin MCP](https://docs.mobbin.com/mcp/introduction)。 |
+| **01 调研结论** | 选出先试的方案，说明适用条件、验证指标和何时放弃。步骤明确时用可点击的流程图串起来。 |
+| **02 竞品对比** | 按同一任务分开比较网页、桌面和手机。跨端表覆盖相同的 4 家及以上产品时可联动筛选。 |
+| **03 设计分析** | 把几种做法按问题分组，用关键局部图分析各自的好处和代价，标明哪些是推测。 |
+| **04 竞品完整流程** | 点开原图查文案、来源和缺失步骤。不同版本、平台和案例分别呈现。 |
 
-**3. 复制指令**
+## 快速安装
 
-用自己的截图可以直接复制下面这段。用 Mobbin 请跳到 [在线调研示例](#用-mobbin-调研购买入口)。
+### 在线使用
 
-```text
-先读 mobbin-competitor-research/SKILL.md。只用「素材」里的截图，不联网搜索。
-我们正在设计 AI 助手的会员页。各家怎样解释升级后能多做什么？
-比较权益文案、价格和购买按钮。给出最值得先试的一处改动和验证方法。
-生成一份中文 HTML 报告，每条结论都能查回原图。
+[ChatGPT](https://help.openai.com/en/articles/20001066-skills-in-chatgpt) · [Claude (Web)](https://support.claude.com/en/articles/12512180-use-skills-in-claude) · [Manus](https://help.manus.im/en/articles/14753565-how-to-share-and-use-skills-in-manus)
+
+[下载只含 Skill 的 ZIP](https://github.com/cathyzhang0905/mobbin-competitor-research/raw/refs/heads/main/downloads/mobbin-competitor-research.zip)。在有权限的账号中按上方官方说明导入，启用后附上脱敏截图。Claude 网页版需开启代码执行，Manus 支持上传 ZIP。ChatGPT 请先确认工作区有 Skills 上传入口并接受此格式。
+
+生成报告需要能读取技能脚本、看图、运行 Python 3.10+ 和导出 HTML。导入截图需要 ffmpeg 或 Pillow。网页端尚未逐一实测，缺少条件时可改用本地项目。
+
+### 本地使用
+
+Codex · Claude Code · Cursor · GitHub Copilot (VS Code) · Kimi Code CLI · OpenCode · Qwen Code · Antigravity IDE · Kiro IDE
+
+[下载并解压项目](https://github.com/cathyzhang0905/mobbin-competitor-research/archive/refs/heads/main.zip)。**第一次使用**只需用上方任一工具打开含 `使用指南.html` 的目录，让它先读 `mobbin-competitor-research/SKILL.md`。导入图片需要 Python 3.10+ 和 ffmpeg 或 Pillow。选择能看图的模型并允许执行项目脚本。
+
+<details>
+<summary>安装到其他项目 · 查看 9 款工具的安装命令和目录</summary>
+
+在解压目录运行下面的命令。把 `cursor` 换成表中代号，路径换成已有项目的根目录。安装程序只复制技能文件，遇到已有不同版本会停止。
+
+```bash
+python3 install.py cursor --project "/path/to/project"
 ```
 
-**查看结果**　用浏览器离线打开生成的 `index.html`。选一条结论，进入设计分析，点局部图核对完整页面和来源。
-
-## 报告结构
-
-每次生成一份报告，固定四节。流程有明确顺序时，首节会显示可点击的流程图。
-
-| 章节 | 回答的问题 | 以会员调研为例 |
+| AI 工具与官方说明 | 安装代号 | 项目内的目录 |
 | --- | --- | --- |
-| 01 调研结论 | 先改什么，怎么验证？ | 先改升级提示，验证付费后能继续原任务的用户比例是否提高。 |
-| 02 竞品对比 | 哪些产品做法不同？ | 分开对比网页、iOS 和 Android 的入口、价格与计费周期。 |
-| 03 设计分析 | 为什么可能这样设计？代价是什么？ | 对照局部图，分析设置里的常驻入口和额度用完时的提示各有什么代价。 |
-| 04 竞品完整流程 | 这条判断来自哪张图？ | 按产品、平台和版本核对原图、界面原文、来源及缺失步骤。 |
+| [Codex](https://developers.openai.com/codex/skills/) | `codex` | `.agents/skills/` |
+| [Claude Code](https://code.claude.com/docs/en/skills) | `claude-code` | `.claude/skills/` |
+| [Cursor](https://cursor.com/docs/context/skills) | `cursor` | `.cursor/skills/` |
+| [GitHub Copilot (VS Code)](https://code.visualstudio.com/docs/agent-customization/agent-skills) | `copilot` | `.github/skills/` |
+| [Kimi Code CLI](https://www.kimi.com/code/docs/en/kimi-code-cli/customization/skills) | `kimi` | `.agents/skills/` |
+| [OpenCode](https://opencode.ai/docs/migrate-v1/) | `opencode` | `.opencode/skills/` |
+| [Qwen Code](https://qwenlm.github.io/qwen-code-docs/en/users/features/skills/) | `qwen` | `.qwen/skills/` |
+| [Antigravity IDE](https://antigravity.google/docs/skills/?tab=ide) | `antigravity` | `.agents/skills/` |
+| [Kiro IDE](https://kiro.dev/docs/skills/) | `kiro` | `.kiro/skills/` |
 
-## 调研示例
+也可以手动把整个 [mobbin-competitor-research](mobbin-competitor-research/) 文件夹复制到对应目录。重新打开项目，按技能名调用。Kimi Code CLI 请从 Git 项目根目录加载。表格列的是项目安装方式，尚未逐一实测各客户端的完整调研过程。
 
-### 用 Mobbin 调研购买入口
+</details>
+
+## 使用示例
+
+**已有截图**　在线使用请附图并标注产品和平台。本地使用请按 `素材/产品名（平台）/01.png` 分组。
 
 ```text
-先读 mobbin-competitor-research/SKILL.md。仅用已授权的 Mobbin 普通搜索。
-比较 ChatGPT、Claude、Grok 的会员入口，网页和 iOS 分开看。
-用户主动找会员和免费额度用完时，分别在哪里看到升级选项？
-结合原图解释两类入口的取舍。缺图就标明，不要跨版本拼接流程。
+使用 mobbin-competitor-research，只看我提供的截图，不联网搜索。
+我们在做 AI 助手，免费额度用完时，要不要写明恢复时间？
+对比各家的提示和可见操作，给出一个可验证的改动。生成一份能查回原图的中文 HTML 报告。
 ```
 
-### 换一个产品问题
+**想用 Mobbin 查图**　先在所选工具中[接入并授权 Mobbin MCP](https://docs.mobbin.com/mcp/clients/overview)。安装 Skill 不含 Mobbin 权限。
 
-用浏览器打开下载包里的 `使用指南.html`，选择题目、工具和资料来源，复制生成的指令到 AI 工具。
+```text
+使用 mobbin-competitor-research，仅用已授权的 Mobbin 普通搜索。
+比较 ChatGPT、Claude、Grok 的会员入口，网页和 iOS 分开看。
+主动找会员和额度用完时，用户分别在哪里看到升级提示？缺图就标明，不要跨版本拼接。
+```
 
-| 想做的决定 | 可以这样问 |
-| --- | --- |
-| 会员怎么定价 | 比较 10 款 AI 产品的月付、年付、试用和续费。哪些页面能让人一眼看懂实际扣款？ |
-| 搜索无结果怎么处理 | 用户输错关键词时，先让他改词，还是推荐相近内容？对比原词是否保留和重试入口。 |
-| 新用户如何开始 | 第一次创建项目时，各家先给空白页还是模板？用户能否跳过并返回？ |
+## 与 Mobbin 官方 Skills 的区别
 
-## 与官方技能的区别
+找页面、查流程、参考已有界面改版，可以用 [Mobbin 官方 Skills](https://github.com/mobbin/skills)。这个独立项目面向要做产品决策的 PM 和设计师，重点是用一份报告讲清多家产品的差异、设计取舍和验证方案，也支持只用自有截图。
 
-| 你要完成的任务 | 推荐使用 |
-| --- | --- |
-| 找某个页面、搜索完整流程、参考现有界面改版 | [Mobbin 官方 Skills](https://github.com/mobbin/skills) |
-| 围绕一个产品决策比较多家做法，交付含原图、设计取舍和验证建议的报告 | 本项目 `mobbin-competitor-research` |
+## 常见问题
 
-本项目独立开发。在线查图仍需 Mobbin 授权。
+**一张图能证明操作流程吗？** 只能证明当时的可见状态。要分析变化，请提供同一版本同一次操作的前后画面。
 
-## 安装与常见问题
+**历史截图能说明现价或转化效果吗？** 现价需另查当地官网和商店并注明日期。转化效果要靠数据验证。
 
-**跨项目安装**　将整个 [mobbin-competitor-research](mobbin-competitor-research/) 文件夹复制到下列位置。先备份同名目录，再重开会话，按技能名调用。
+**可以分享报告吗？** 报告内嵌原图。交给模型前先脱敏，分享前核对授权和遮挡效果。不要把真实截图、缓存或报告提交到仓库。
 
-| 工具 | 安装后应能找到 |
-| --- | --- |
-| Codex | `~/.agents/skills/mobbin-competitor-research/SKILL.md` |
-| Claude Code | `~/.claude/skills/mobbin-competitor-research/SKILL.md` |
-
-**只有一张图能分析流程吗？** 一张图只能说明当前状态。要比较操作前后，请按顺序编号，把同一版本、同一次操作的截图放在同一目录。不同平台或版本分开存放。
-
-**能确认当前价格或转化效果吗？** 旧图只说明当时的界面。要查现价，请允许核对当地官网和商店，注明日期。设计动机属于推测，真实转化效果需要数据验证。
-
-**可以分享报告吗？** 报告内嵌原图。交给 AI 前先脱敏，分享前核对授权和遮挡效果。不要将素材、缓存或报告提交到仓库。
-
-[技能说明](mobbin-competitor-research/SKILL.md) · [报告字段](mobbin-competitor-research/references/report.md) · [Mobbin 搜索方法](mobbin-competitor-research/references/mobbin.md) · [测试](tests/test_report.py)
+[技能说明](mobbin-competitor-research/SKILL.md) · [报告字段](mobbin-competitor-research/references/report.md) · [搜索方法](mobbin-competitor-research/references/mobbin.md) · [测试](tests/)

@@ -12,3 +12,11 @@
 !/mobbin-competitor-research/scripts/*.js
 !/tests/
 !/tests/test_report.py
+!/README.en.md
+!/install.py
+!/assets/
+!/assets/report-preview.svg
+!/downloads/
+!/downloads/mobbin-competitor-research.zip
+!/demo.html
+!/tests/test_portability.py
