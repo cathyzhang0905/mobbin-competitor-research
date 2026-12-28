@@ -1,4 +1,5 @@
 'use strict';
+const en=document.documentElement.lang==='en';
 const $=s=>document.querySelector(s), all=s=>Array.from(document.querySelectorAll(s));
 const figure=id=>document.getElementById(id);
 all('[data-img]').forEach(img=>{
@@ -30,9 +31,9 @@ function show(i){
   panel.replaceChildren(img,f.querySelector('figcaption').cloneNode(true));panel.scrollLeft=0;
   const origin=f.closest('.flow').querySelector('.origin');
   if(origin)panel.append(origin.cloneNode(true));
-  $('#zoom').textContent='放大';
+  $('#zoom').textContent=en?'Zoom':'放大';
   img.onclick=$('#zoom').onclick=()=>{
-    $('#zoom').textContent=img.classList.toggle('full')?'还原':'放大';panel.scrollLeft=0;
+    $('#zoom').textContent=img.classList.toggle('full')?(en?'Reset':'还原'):(en?'Zoom':'放大');panel.scrollLeft=0;
   };
   if(!dialog.open)dialog.showModal();
   dialog.scrollTop=0;
@@ -102,9 +103,9 @@ if(chooser){
     for(const row of all('tr[data-product]'))row.hidden=active&&!selected.has(row.dataset.product);
     for(const label of all('a.picked')){
       label.hidden=!active;
-      label.textContent=active?'已筛选 '+selected.size+' 家 · 修改选择 ↑':'';
+      label.textContent=active?(en?selected.size+' selected · Edit ↑':'已筛选 '+selected.size+' 家 · 修改选择 ↑'):'';
     }
-    chooser.querySelector('[role=status]').textContent=active?'已选 '+selected.size+' / '+options.length+' 家':'全部 '+options.length+' 家 · 可多选';
+    chooser.querySelector('[role=status]').textContent=en?(active?selected.size+' / '+options.length+' selected':'All '+options.length+' · Select multiple'):active?'已选 '+selected.size+' / '+options.length+' 家':'全部 '+options.length+' 家 · 可多选';
     reset.disabled=!active;
     $('#matrix').classList.toggle('filtered',active);
     mark();

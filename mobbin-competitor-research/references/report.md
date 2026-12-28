@@ -2,11 +2,11 @@
 
 仅使用一份纵向文档。一级目录固定为调研结论、竞品对比、设计分析、竞品完整流程。brief.decision 和 advice 只放第一节，方法和表格在第二节，问题与做法在第三节，逐步原图、来源和各流程缺失画面在第四节。missing 保留在底稿供复核。
 
-样例为虚构占位内容，仅演示结构。应换成实际任务和图号。报告所有可见文字用中文，产品名、界面原文按图保留。图少时只陈述能确认的事实。
+样例为虚构占位内容，仅演示结构。应换成实际任务和图号。新报告用 version 4，lang 选 zh-CN 或 en，正文与所选语言一致，产品名、界面原文按图保留。图少时只陈述能确认的事实。
 
 ```json
 {
-  "version": 3,
+  "version": 4,
   "title": "搜索无结果时怎么继续？",
   "date": "2026-12-01",
   "scope": "1 款应用，1 个页面",
@@ -33,14 +33,20 @@
         {
           "name": "保留输入词",
           "detail": "搜索框仍显示上次输入。",
-          "why": "可能方便用户核对原词。",
+          "why": "拼写错一字时，显示原词可能让人更容易定位错字。",
           "cost": "没提示怎么改。",
           "fit": "常要微调关键词的搜索。",
           "refs": [
             "own-1-01"
           ],
           "y": 5,
-          "height": 20
+          "height": 20,
+          "interaction": {
+            "available": "输入框显示原词，未见单独的重试按钮。",
+            "recovery": "未拍到编辑或返回后的状态。"
+          },
+          "alternative": "也可能仅用于说明本次搜索内容，输入框未必可编辑。",
+          "check": "点原词中间，看能否就地插入字符。若必须返回前页，只能确认原词可供核对。"
         }
       ]
     }
@@ -91,15 +97,23 @@
       ],
       "fit": "频繁改词的搜索",
       "avoid": "共享设备上需考虑历史输入隐私。",
-      "test": "用保留和清空两版做相同改词任务。",
-      "metric": "看无需重输全词就完成改写的比例。若误提交旧词变多，先不推广。"
+      "test": "保持可编辑和光标行为相同，仅改变是否保留原词。请两组用户纠正同一个错字。",
+      "metric": "记录成功改词并找到目标的比例，另看误提交旧词的比例。",
+      "stop": "若成功率未提高或误提交增加，暂不推广。"
     }
   ],
   "missing": [
     "缺少再次搜索后的结果。"
-  ]
+  ],
+  "lang": "zh-CN"
 }
 ```
+
+## 第四版交互与推理
+
+每种做法都写 interaction.available、recovery 和 alternative、check。多图须标 parallel 或 sequence。只在 sequence 中填写 action、basis 和 feedback，三项缺一不可。具体判断见 [交互分析](interaction.md)。建议还要写 fit、avoid、test、metric、stop，只能引用已分析的图。旧版只用于读取。英文版的空单元格可用 Not seen、Unverified、Not covered 或 Not applicable。
+
+## 原图与判断
 
 - Mobbin 流程用 `"url":"https://mobbin.com/flows/实际编号","name":"流程原名"` 替代 from。清单格式见 [在线取图](mobbin.md)。
 - brief.context 交代背景，method 用一句话说明怎么分析的，decision 直接给出优先建议。每个 finding 对应一个功能问题。topic 是短标签，question 是具体问句，t 是首屏结论，d 写主要差异，meaning 写我们怎么做，limit 写还不能下什么结论。
@@ -126,7 +140,7 @@ id 使用 prices、entries、mobile 或 panel- 开头的小写英文编号，不
 
 ## 流程图与原图核对
 
-这些字段兼容 version 3。生成脚本读取数据，勿手改 HTML。标题写「主题 · 竞品 UI 调研」。以下内容只演示结构。
+旧版可读取。生成脚本读取数据，勿手改 HTML。title 只写主题。以下内容只演示结构。
 
 - 有顺序的任务给每条 finding 放一个 node。同阶段可并列两个入口或两种策略，stage 从 1 连续编号，共 2–6 步。可在报告顶层用 journey_title 写核心问题。每个节点只说一件事，refs 是该 finding.refs 中直接支持这句话的图号。若只对应一种做法，会直接跳到那一处，否则跳到该问题。不能用反例支持主张。纯平行问题或单张图时全部省略 node，自动用短列表，不凑流程。图标可选 desktop、phone、layers、calendar、tag、idea、menu、done。
 - 不同产品放进流程图时，每个节点点名产品，旧版、地区和计费条件不能省。图表示分析顺序，不代表在一个账号操作过所有步骤。
@@ -138,12 +152,12 @@ id 使用 prices、entries、mobile 或 panel- 开头的小写英文编号，不
 
 ### 预览与前后状态
 
-- 只有一张图时省略 relation。同一 option 有多张图时，明确 relation。sequence 只用于同一记录中有明确顺序的步骤，refs 依原图先后，不能跨流程、跨 example 或倒序。原图顺序不足以证明操作或因果关系，缺少过渡时写清缺了哪步。parallel 用于并排看差异，跨同产品多条流程仍需要 compare 为 true。不同案例分别标清版本。省略 relation 时不声明操作前后。
+- 只有一张图时省略 relation。同一 option 有多张图时，明确 relation。sequence 只用于同一记录中有操作依据且相邻的步骤，refs 依原图先后，不能跨流程、跨 example 或倒序。原图顺序不足以证明操作或因果关系，缺少过渡时写清缺了哪步。parallel 用于并排看差异，跨同产品多条流程仍需要 compare 为 true。不同案例分别标清版本。连续状态需填写操作依据。
 - option.previews 可指定 1–2 张局部图，每张 img 必须属于该做法的 refs。box 是原图百分比 [左,上,宽,高]，省略则用完整图。裁切保留按钮、关键数字、周期和条件。sequence 的自选预览必须按顺序展示首尾两张。宽界面需要通栏可加 wide 为 true。
 
 示例为一个 option 的局部字段，其余字段按上方最小示例填写。
 
-    {"relation":"sequence","refs":["own-1-01","own-1-02"],"previews":[{"img":"own-1-01","caption":"甲应用 · 修改前","box":[0,5,100,35]},{"img":"own-1-02","caption":"甲应用 · 修改后","box":[0,5,100,35]}]}
+    {"relation":"sequence","interaction":{"available":"可改词","action":"删掉末字","basis":"示例录屏 00:04","feedback":"末字消失","recovery":"未见退出状态"},"refs":["own-1-01","own-1-02"],"previews":[{"img":"own-1-01","caption":"甲应用 · 修改前","box":[0,5,100,35]},{"img":"own-1-02","caption":"甲应用 · 修改后","box":[0,5,100,35]}]}
 
 - 表格 panel 也可加 previews，表后可加 after，每组 1–3 张，图号必须在本表某行 sources 以 #图号 引用。lead 是图组标题。summary 是对比表展开按钮名，第一张默认打开，省略则整表常显。brief.sources 可列选样资料，格式为 [[名称,公开 HTTPS 链接]]。
 - 一个问题的配图数和去重产品数由脚本计算，含对照。它们只说明对比范围。支持结论的家数只以 refs 为准。对照说明在分析末尾紧跟原图链接，适合解释何时要换另一种做法。

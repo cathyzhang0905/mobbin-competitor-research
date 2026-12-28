@@ -192,3 +192,8 @@ nav{top:90px}
 .citations summary{font-size:12px;font-weight:450;gap:4px;padding:5px 0}
 .citations summary:before{width:5px;height:5px}
 @media print{.citations summary{display:none}}
+
+html:lang(en) .moretable>summary:after{content:'Show table'}
+html:lang(en) .moretable[open]>summary:after{content:'Hide table'}
+html:lang(en) .info dt{white-space:normal}
+@media(max-width:760px){html:lang(en) .herohead span:before{content:'Swipe'}}

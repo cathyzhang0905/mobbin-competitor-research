@@ -18,9 +18,14 @@ PATHS = {
     "kiro": ".kiro/skills",
 }
 FILES = (
-    "SKILL.md", "references/mobbin.md", "references/report.md",
+    "SKILL.md", "SKILL.en.md",
+    "references/mobbin.md", "references/mobbin.en.md",
+    "references/report.md", "references/report.en.md",
+    "references/research.md", "references/research.en.md",
+    "references/interaction.md", "references/interaction.en.md",
+    "references/quality.md", "references/quality.en.md",
     "scripts/report.py", "scripts/evidence.py", "scripts/layout.py",
-    "scripts/layout.css", "scripts/reading.css", "scripts/viewer.js",
+    "templates/layout.css", "templates/reading.css", "templates/viewer.js",
 )
 
 

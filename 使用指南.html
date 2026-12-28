@@ -69,7 +69,7 @@ footer{margin-top:24px}
 <nav aria-label="语言 / Language"><button id="zh" lang="zh-CN">中文</button><button id="en" lang="en">English</button></nav>
 </header>
 <div class="heading"><h1 data-zh="你想比较什么？" data-en="What do you want to compare?"></h1>
-<a href="demo.html" target="_blank" rel="noopener" data-zh="查看示例报告 ↗" data-en="View demo in Chinese ↗"></a></div>
+<a id="demo" href="examples/demo.html" target="_blank" rel="noopener" data-zh="查看示例报告 ↗" data-en="View demo ↗"></a></div>
 <div class="tabs" role="group" aria-label="调研题目 / Research question">
 <button data-zh="免费额度用完" data-en="Free usage limit"></button>
 <button data-zh="10 家 AI 会员定价" data-en="Pricing · 10 AI products"></button>
@@ -116,7 +116,7 @@ footer{margin-top:24px}
 </details>
 <details><summary data-zh="截图怎么准备？" data-en="How do I prepare screenshots?"></summary>
 <p data-zh="网页端附图并标注产品、平台和版本。本地按「素材/产品名（平台）/01.png」分组。只用自己的图无需 Mobbin 账号。" data-en="Online, attach screens labeled by app, platform, and version. Locally, use 素材/App name (platform)/01.png. Your own screenshots need no Mobbin account."></p>
-<p data-zh="分析交互时，按顺序提供同一版本、同一次操作的前后画面。核对现价时，选择含官网的资料选项。" data-en="For interactions, number the steps from one session and version. For current prices, choose the source option that includes official sites."></p>
+<p data-zh="分析交互时，按顺序提供同一版本、同一次操作的前后画面，并标注点了什么。核对现价时，选择含官网的资料选项。" data-en="For interactions, number the steps from one session and version and label each action. For current prices, choose the source option that includes official sites."></p>
 </details>
 </section>
 <footer data-zh="指令在本机生成。发送前请脱敏，分享报告前请检查内嵌原图。" data-en="Prompts are built locally. Redact screenshots before sending and review embedded images before sharing."></footer>
@@ -136,8 +136,8 @@ const examples=[
   ['We’re designing individual plans for an AI assistant. Users need to understand what an upgrade unlocks.','How should we price the first tiers and introduce upgrades? Compare voluntary purchases with prompts at the usage limit. Distinguish waiting, top-ups, and upgrades.',ten+'. Separate web, desktop apps, iOS, and Android.','US individual plans. Distinguish monthly prices, annual totals, trials, renewals, and add-ons. Cite and date each row. Historical screens only show past interactions.']
  ],
  [
-  ['用户在手机上搜索内容，第一次没有找到结果。','先帮用户改关键词，还是推荐相近内容？比较原词是否保留、重试入口和推荐位置。','比较同一手机平台上的搜索无结果页。','只有看到重试前后的画面，才描述变化。'],
-  ['A mobile search returns no matches.','Should we help users edit the query or suggest related content first? Check the original query, retry actions, and suggestion placement.','Compare empty search results on the same mobile platform.','Describe changes only when both the before and after screens are available.']
+  ['用户在手机上搜索内容，第一次没有找到结果。','先帮用户改关键词，还是推荐相近内容？比较原词是否保留、重试入口和推荐位置。','比较同一手机平台上的搜索无结果页。','有前后画面和操作记录才描述重试结果。'],
+  ['A mobile search returns no matches.','Should we help users edit the query or suggest related content first? Check the original query, retry actions, and suggestion placement.','Compare empty search results on the same mobile platform.','Describe changes only with adjacent frames and a documented action.']
  ],
  [['','','',''],['','','','']]
 ];
@@ -146,6 +146,7 @@ const edits=examples.map(()=>({}));
 const expanded=[false,false,false,false];
 const tr=(zh,en)=>lang?en:zh;
 function display(){
+ $('demo').href=tr('examples/demo.html','examples/demo.en.html');
  document.documentElement.lang=tr('zh-CN','en');
  document.title=tr('Mobbin 竞品 UI 调研 · 使用指南','Mobbin UI Research · Quick start');
  document.querySelectorAll('[data-zh]').forEach(el=>el.textContent=lang?el.dataset.en:el.dataset.zh);
@@ -239,7 +240,7 @@ function update(){
   [context,goal].filter(Boolean).join(lang?' ':''),
   [apps,limit].filter(Boolean).join(lang?' ':''),
   src+(mode?tr('仅搜索公开产品和功能词，未授权不搜索，不购买。',' Search only public product and feature names with permission. Do not purchase anything.'):''),
-  tr('平台和版本分开比较。生成一份中文 HTML 报告，每条建议附原图。无图时先请我补图。','Keep platforms and versions separate. Deliver one Chinese HTML report linking recommendations to screens. If none are available, request them first.')
+  tr('分平台和版本比较。交代可选操作、反馈和退出后状态，缺证据时标明。解释设计取舍，给出另一种解释和验证方法。生成一份中文 HTML 报告，每条建议附原图。无图时先请我补图。','Separate platforms and versions. Trace actions, feedback and recovery where supported. Explain trade-offs and how to test a competing explanation. Deliver one English HTML report linking recommendations to screens. If none are available, request them first.')
  ].filter(Boolean).join('\n');
  const next=$('next');
  next.textContent=web?tr('在 '+tool+' 启用技能后粘贴。','Enable the skill in '+tool+' and paste.'):tr('用 '+tool+' 打开解压目录，粘贴指令。','Open the extracted folder in '+tool+' and paste.');

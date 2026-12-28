@@ -190,6 +190,8 @@ def fetch():
 def build():
     os.makedirs(SH, exist_ok=True)
     r, e = load('report.json'), []
+    if 'version' in r and (type(r['version']) is not int or r['version'] not in (1,2,3,4)):
+        sys.exit('报告版本应为数字，新报告请用 4')
     for k in ('title', 'date', 'scope', 'findings', 'table', 'apps', 'advice', 'missing'):
         if k not in r: e.append('缺 ' + k)
     if e: sys.exit('\n'.join(e))
@@ -242,11 +244,11 @@ def build():
                 if path(m) != expected: e.append(f'{m}：文件与清单来源不一致，请核对原图')
                 i = sources[m][1]
             owner[m] = a['app']
-            seen.add(m); label[m] = f"{a['app']} 图 {i}"; prod[m] = base(a['app']).casefold()
+            seen.add(m); label[m] = a["app"] + (" Fig. " if r.get("lang") == "en" else " 图 ") + str(i); prod[m] = base(a['app']).casefold()
             if not re.fullmatch(r'[a-z0-9-]+', m) or not path(m): e.append(f'图不存在：{m}')
             for z in s.get('mask', []):
                 if len(z) != 4 or not all(isinstance(v, (int, float)) and 0 <= v <= 100 for v in z) or not z[2] or not z[3] or z[0]+z[2]>100 or z[1]+z[3]>100: e.append(f'{m}：mask 写成 [左, 上, 宽, 高]，都是 0–100 的百分比')
-            if not s.get('o') or not (s.get('change') or s.get('z')): e.append(f'{m}：缺原文或中文说明')
+            if not s.get('o') or not (s.get('change') or s.get('z')): e.append(f'{m}：缺原文或状态说明')
     def check_refs(refs, context, row=None, compare=False):
         if not isinstance(refs, list) or not refs or not all(isinstance(m,str) for m in refs):
             e.append(f'{context}：需要填写依据图编号列表')
@@ -284,7 +286,7 @@ def build():
     rows = r['table']['rows']
     if len(rows) != len(names) or {w['app'] for w in rows} != set(names):
         e.append('表格每条流程单独一行，名称和 apps 一一对应，不能合并不同版本')
-    missing = ('没看到', '未核实', '未覆盖', '不适用')
+    missing = ('没看到', '未核实', '未覆盖', '不适用', 'Not seen', 'Unverified', 'Not covered', 'Not applicable')
     for w in rows:
         if len(w['cells']) != len(r['table']['cols']): e.append(f"表格列数不对：{w['app']}")
         for col, cell in zip(r['table']['cols'], w['cells']):
@@ -295,7 +297,7 @@ def build():
                 continue
             check_refs(cell.get('refs'), context, w['app'])
     if e: sys.exit('没通过检查：\n' + '\n'.join(e))
-    deep = '--deep' in sys.argv[3:] or 'brief' in r or r.get('version') in (2,3)
+    deep = '--deep' in sys.argv[3:] or 'brief' in r or r.get('version') in (2,3,4)
     def need(obj, fields, context):
         for key in fields.split():
             if not isinstance(obj.get(key),str) or not obj[key].strip(): e.append(f'{context} 缺 {key}')
@@ -319,7 +321,7 @@ def build():
             need(x,'topic meaning limit',x['t'])
         for a in r['advice']:
             need(a,'fit avoid test metric',a['t'])
-    if r.get('version') == 3 or '--deep' in sys.argv[3:]:
+    if r.get('version') in (3,4) or '--deep' in sys.argv[3:]:
         need(r.get('brief',{}),'method','调研方法')
         for x in r['findings']:
             need(x,'question',x['t'])
@@ -384,6 +386,13 @@ def build():
                     sys.exit(k+" 出处应为公开 HTTPS 链接或本报告中的截图")
     from evidence import validate
     validate(r)
+    if r.get('version') == 4:
+        for finding in r['findings']:
+            for option in finding['options']:
+                if option.get('relation') == 'sequence':
+                    indices = [sources[m][1] for m in option['refs']]
+                    if any(j != i + 1 for i, j in zip(indices, indices[1:])):
+                        sys.exit('操作前后不能跳过清单中的画面。请检查缺失步骤或改为并列。')
     save_cache(pk)
     def data(m, mask):
         f = path(m); box = ''.join(f",drawbox=x=iw*{x / 100}:y=ih*{y / 100}:w=iw*{w / 100}:h=ih*{t / 100}:color=gray:t=fill" for x, y, w, t in mask)

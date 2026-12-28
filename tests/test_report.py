@@ -20,6 +20,7 @@ def sample():
 class EvidenceTests(unittest.TestCase):
     def setUp(self):
         self.doc=sample()
+        self.doc['version']=3  # 旧版顺序规则，第四版单独测试
         self.f=self.doc['findings'][0]
         self.opt=self.f['options'][0]
         self.shots=self.doc['apps'][0]['shots']

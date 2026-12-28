@@ -21,3 +21,11 @@
 !/downloads/mobbin-competitor-research.zip
 !/demo.html
 !/tests/test_portability.py
+!/mobbin-competitor-research/SKILL.en.md
+!/mobbin-competitor-research/templates/
+!/mobbin-competitor-research/templates/*.css
+!/mobbin-competitor-research/templates/*.js
+!/examples/
+!/examples/demo.html
+!/examples/demo.en.html
+!/tests/test_analysis.py

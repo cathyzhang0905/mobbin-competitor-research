@@ -13,6 +13,9 @@ def validate(report):
     def text(v):
         return isinstance(v,str) and v.strip()
 
+    def normalized(v):
+        return re.sub(r'[\W_]+', '', v).casefold()
+
     def check_previews(obj,field,allowed,context,limit):
         if field not in obj:
             return
@@ -46,6 +49,10 @@ def validate(report):
         require(int(count)==len(shots),'范围里的图片数和实际原图数不符')
     for count in re.findall(r'(?:^|[·，,、]\s*)(?:共)?(\d+)\s*(?:款产品|款应用|家产品)(?=\s*(?:[·，,、]|$))', report.get('scope','')):
         require(int(count)==len(products(shots)),'范围里的产品数与有图产品数不符。仅查到文字的产品请另列说明。')
+    if report.get('lang') == 'en':
+        for n, unit in re.findall(r'\b(\d+)\s+(products?|apps?|screenshots?|screens?)\b', report.get('scope',''), re.I):
+            expected = len(shots) if unit.lower().startswith('screen') else len(products(shots))
+            require(int(n) == expected, 'Scope count does not match the cited material')
     for pair in report.get('brief',{}).get('sources',[]):
         require(isinstance(pair,list) and len(pair)==2 and all(map(text,pair)),'调研范围的来源应填名称和链接')
         url=urlparse(pair[1])
@@ -57,6 +64,13 @@ def validate(report):
         names=[row['cells'][0].strip().casefold() for row in panel['rows']]
         require(len(set(names))==len(names),panel['title']+'：同名样本请标明版本或平台差异')
     findings=report['findings']
+    detailed = report.get('version') == 4
+    require(report.get('lang', 'zh-CN') in ('zh-CN', 'zh', 'en'), 'lang 应为 zh-CN 或 en')
+    if detailed:
+        covered = {m for f in findings for m in f['refs'] + f.get('contrast', {}).get('refs', [])}
+        for a in report['advice']:
+            require(text(a.get('stop')), '建议缺少停止条件 stop')
+            require(set(a['refs']) <= covered, '建议只能引用分析中核对过的图')
     counts={}
     for f in findings:
         node=f.get('node')
@@ -78,6 +92,28 @@ def validate(report):
             ctx=o['name']
             check_previews(o,'previews',set(o['refs']),ctx,2)
             mode=o.get('relation')
+            if detailed:
+                refs = o['refs']
+                require((len(refs) == 1 and 'relation' not in o) or
+                        (len(refs) > 1 and mode in ('parallel', 'sequence')),
+                        ctx+'：单图不填 relation，多图标明并列或连续')
+                interaction = o.get('interaction')
+                require(isinstance(interaction, dict), ctx+'：缺交互记录 interaction')
+                for field in ('available', 'recovery'):
+                    require(text(interaction.get(field)), ctx+'：请补充 '+field)
+                transition = ('action', 'basis', 'feedback')
+                if mode == 'sequence':
+                    for field in transition:
+                        require(text(interaction.get(field)), ctx+'：操作记录缺少 '+field)
+                    require(normalized(interaction['basis']) not in {
+                        '', '未知', '未核实', '无', '不详', 'unknown', 'unverified', 'none', 'na'
+                    },ctx+'：缺少操作依据，请改为并列')
+                else:
+                    require(not any(field in interaction for field in transition),
+                            ctx+'：单图或并列图不能声明操作和结果')
+                for field in ('why','alternative','check'):
+                    require(text(o.get(field)) and normalized(o[field]), ctx+'：设计分析缺少 '+field)
+                require(normalized(o['why']) != normalized(o['alternative']), ctx+'：另一种解释不能重复原因')
             if mode is None:
                 continue
             require(mode in ('sequence','parallel') and len(o['refs'])>=2,ctx+'：标记关系时至少需要两张图')
@@ -86,6 +122,8 @@ def validate(report):
                 require(len({x[:2] for x in order})==1,ctx+'：不同流程、版本或独立示例不能作为前后步骤')
                 seq=[x[2] for x in order]
                 require(seq==sorted(seq) and len(set(seq))==len(seq),ctx+'：操作前后应按原图顺序引用')
+                if detailed:
+                    require(all(j == i+1 for i,j in zip(seq, seq[1:])), ctx+'：前后状态须相邻')
                 shown=[v['img'] for v in o.get('previews',[])]
                 if shown:
                     require(shown==[o['refs'][0],o['refs'][-1]],ctx+'：前后预览应对应首图和末图，顺序不能反转')
