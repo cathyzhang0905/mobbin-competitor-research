@@ -1,128 +1,239 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>竞品调研助手 · 开始试用</title>
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Mobbin 竞品 UI 调研 · 使用指南</title>
 <style>
-*{box-sizing:border-box}body{color:#13233b;margin:auto;font:16px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;max-width:1120px;padding:42px 5% 64px;overflow-wrap:anywhere}h1,h2,p{margin:0 0 12px}h1{font-size:clamp(26px,4vw,39px);line-height:1.3}h2{font-size:21px;margin-top:26px}main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5%;align-items:start}aside{background:#f2f3ff;border-radius:14px;padding:22px 24px;margin:26px 0 0}aside h2{margin-top:0}label{font-size:14px;font-weight:bold;display:block;margin-top:14px}a{color:#0f0eff}small,.note{font-size:14px;color:#52647e}textarea,input,select,button{font:inherit;color:inherit;width:100%;background:white;border:1px solid #c1cde1;border-radius:8px;padding:9px 11px;display:block}textarea{resize:vertical;line-height:1.65}select{padding-right:25px}input:focus,textarea:focus,select:focus{outline:2px solid #244fc0}button{background:#0f0eff;color:white;cursor:pointer;font-weight:600;margin-top:12px}button:hover{background:#123990}#feedback{display:block;min-height:25px}code{font-size:14px}details{padding:14px 0;border-top:1px solid #dbe3ef}summary{cursor:pointer;font-weight:600}ol{padding-left:22px}li{margin:6px 0}footer{margin-top:22px}#prompt{background:white;padding:16px;border-radius:8px;white-space:pre-line;user-select:all} @media(max-width:760px){main{display:block}aside{padding:16px}body{padding-top:25px}}
-
-nav{display:flex;justify-content:flex-end;gap:4px;margin:0 0 18px}
-nav button{width:auto;background:#fff;color:#465673;margin:0;padding:5px 14px;border:1px solid transparent;font-size:14px}
-nav button:hover{background:#f3f4ff}
-nav button[aria-pressed=true]{border-color:#d9d9ff;background:#ededff;color:#0f0eff}
-button:focus-visible,summary:focus-visible{outline:2px solid #0f0eff;outline-offset:3px}
-textarea,select,input{min-width:0;max-width:100%}
-#apps,#limit{font-size:15px}
-main{margin-bottom:22px}
-@media(max-width:450px){aside{padding:14px}#prompt{font-size:15px;padding:12px}}
-</style></head><body>
-<nav aria-label="语言 / Language"><button lang="zh-CN" id="zh" aria-pressed="true">中文</button><button lang="en" id="en" aria-pressed="false">English</button></nav>
-<section lang="zh-CN" class="zhCopy"><h1>你想通过竞品调研，做什么决定？</h1>
-<p>把你在做的产品、用户遇到的问题和想比较的功能说清楚。下方会生成一段可以直接交给 Codex 或 Claude Code 的指令。</p>
-<p class="note">这个页面只在本机拼接文字，不保存输入。复制到 AI 工具前，请去掉公司名、客户信息和敏感数据。</p>
-</section><section lang="en" class="enCopy" hidden><h1>What product decision are you trying to make?</h1>
-<p>Describe your product, the task users are trying to complete, and the feature you want to compare. Copy the English prompt into Codex or Claude Code. The finished report is in Chinese.</p>
-<p class="note">This page builds the prompt locally and does not save your input. Remove company names, customer information, and sensitive data before pasting the prompt into an AI tool.</p></section><main><div><h2>填写调研背景</h2>
-<label for="tool">使用工具</label><select id="tool"><option>Codex</option><option>Claude Code</option></select>
-<label for="source">素材来源</label><select id="source"><option>我提供截图，不用 Mobbin</option><option>用 Mobbin 搜索，需要相应付费权限</option><option>先看截图，再用 Mobbin 补充</option><option>截图与官方公开资料，可用已授权的 Mobbin 补图</option></select>
-<label for="context">产品、用户和场景</label><textarea id="context" rows="2">我们在做一款 AI 助手，想让免费用户看懂开会员后能多做什么。</textarea>
-<label for="goal">这次需要决定什么</label><textarea id="goal" rows="3">个人会员怎么分档、怎么定价？用户在哪里看到购买入口？用量不够时，各家如何引导用户等待、加购或升级？请给出首版建议。</textarea>
-<label for="apps">产品和平台（示例选了 10 家，可改或留空）</label><textarea id="apps" rows="4">ChatGPT、Claude、Gemini、Grok、Perplexity、Manus、Microsoft Copilot、Mistral Vibe、Suno、ElevenLabs。电脑网页和手机 App 分开比较，iOS 与 Android 分列</textarea>
-<label for="limit">其他限制（可留空）</label><textarea id="limit" rows="4">美国个人版。分清月付、年付、试用、续费与加购。每行附出处，历史截图只分析交互。缺证据请注明。</textarea></div>
-<aside><h2>复制给你的 AI 助手</h2><div id="prompt"></div><button id="copy">复制调研指令</button><small id="feedback" role="status"></small><small id="tip"></small></aside></main><section lang="zh-CN" class="zhCopy">
-<details id="compare"><summary>什么时候用这个助手，什么时候用 Mobbin 官方 Skill？</summary>
-<p>如果要找设计参考、改一张已有的页面，优先试 <a href="https://github.com/mobbin/skills" target="_blank" rel="noreferrer">Mobbin 官方 Skill</a>。官方支持查找页面和流程、比较做法、引用参考，还能针对已有界面提供改版和前后对照。</p>
-<p>如果要决定会员入口怎么做，用这份调研助手。它会把电脑端和手机端放进一份报告，区分用户主动找会员和额度用完时看到提示，比较两种入口各自适合的场景，提出验证办法。</p>
-<ul><li>每次只交付一份报告。点流程图中的「手机端入口」看各家做法，再点局部图核对完整界面。没有先后关系的发现会并列展示。</li><li>生成前检查图号、步骤顺序和样本数等。已经分开标记的版本不能串成一条流程。版本标注、图中文字和设计动机仍需人工复核。</li><li>可以用自己的截图。需要在线搜索时，仍须有相应的 Mobbin 权限。</li></ul>
-<p class="note">以上按官方公开说明和本助手的生成规则比较，未做两套工具的性能或准确率测试。</p></details>
-<h2>第一次使用</h2>
-<ol><li>将试用包解压到本机。打开 Codex 或 Claude Code，选中解压后的文件夹，把刚才复制的指令发过去。指令会让助手先读取随包附带的 Skill，无需全局安装。</li>
-<li>使用截图时，把有权使用且已去除隐私的截图放在解压目录里的「素材」文件夹。如果没有这个文件夹，请先新建。例如 <code>素材/产品甲/01.png</code> 和 <code>素材/产品甲/02.png</code>。一个产品的两条流程分两个目录，如「产品甲（首次进入）」和「产品甲（再次进入）」。优先保留进入前、操作前后、结果和失败后的状态。可换成其他产品，并同步改上面的产品名。</li>
-<li>本机需有 Python 3.10 或以上。导入自己的截图、生成拼图或打码需要 ffmpeg。可以先让助手检查，缺少时按本机环境安装。只给本地截图时不调用 Mobbin，模型读图仍需遵守所用 AI 工具的数据规则。</li>
-<li>在线查图需接入 <a href="https://docs.mobbin.com/mcp/clients/overview">Mobbin MCP</a> 并用你自己的账号授权，支持 <a href="https://docs.mobbin.com/mcp/introduction">Pro、Team 或 Enterprise</a>。<a href="https://docs.mobbin.com/ai-credits">深度搜索涉及额度</a>。若收到付费提示，先核对登录账号和套餐，也可以直接改用自己的截图。</li>
-<li>打开输出的 <code>index.html</code>。先看调研结论。各表的产品相同且至少有 4 家时，可多选比较。筛选时只看表格，点「显示全部」恢复配图。导出 PDF 始终包含全部产品。再在「设计分析」按问题看不同做法、原因和截图。要追查前后步骤，打开「竞品完整流程」。只有看到的画面才算事实，设计动机要看推测标记。未经确认不要公开截图及报告。</li></ol>
-<details><summary>想在其他项目中重复使用？</summary><p>把整个 <code>mobbin-competitor-research</code> 文件夹复制到 <a href="https://developers.openai.com/codex/skills/">Codex 的 ~/.agents/skills/</a> 或 <a href="https://code.claude.com/docs/en/skills">Claude Code 的 ~/.claude/skills/</a> 下，保留 scripts 和 references。若有同名目录，先备份再决定是否替换。重新打开会话，直接说「用 mobbin-competitor-research 帮我调研……」。</p></details>
-<details><summary>怎样判断报告能不能拿去做设计？</summary><p>抽查一个关键结论。确认截图真的支持这句话，再对照另一家产品，检查是否比较了同一任务、是否混入其他版本。最后看建议有没有说明在你的约束下，哪些做法要放弃，以及下一轮怎么验证。希望反馈时，请说明原始问题、哪条结论没用、还想看到什么。无需发送任何私密截图。</p></details>
-<footer class="note">试用包只包含技能、生成脚本和这份说明。没有附带账号、授权信息或真实产品截图。</footer>
-</section><section lang="en" class="enCopy" hidden><details><summary>When should I use this tool or the official Mobbin skills?</summary>
-<p>For design references and before-and-after redesigns, try the <a href="https://github.com/mobbin/skills" target="_blank" rel="noreferrer">official Mobbin skills</a>. They help you find screens and flows, compare approaches, and cite references.</p>
-<p>Use this tool to make a product decision. For example, compare upgrades that users seek out in Settings with prompts that appear when they hit a usage limit. The report covers web and mobile, explains when each approach may work, and proposes a test.</p>
-<ul><li>Follow a flowchart node to the relevant design analysis, then open a detail to see the original screen. Unordered findings appear side by side.</li><li>Checks cover image references, step order, and sample counts. Separately labeled versions cannot form a single sequence. Review the wording and version labels, and treat intent as a hypothesis.</li><li>You can use your own screenshots. Online search requires Mobbin access.</li></ul>
-<p class="note">This comparison is based on published features and the report template. The tools have not been benchmarked against each other for speed or accuracy.</p></details>
-<h2>Getting started</h2>
-<ol><li>Unzip the package and open the extracted folder in Codex or Claude Code. Paste the prompt above. It asks the assistant to read the included skill, so a global installation is optional.</li>
-<li>For local screenshots, create a folder called <code>素材</code> if needed. Use only screenshots you have permission to use, with sensitive details removed. Name files in order, such as <code>素材/App A/01.png</code> and <code>素材/App A/02.png</code>. Separate first visits, return visits, and different versions into their own folders. Capture what users see before and after the action, including errors and recovery. Update the product list above to match.</li>
-<li>Use Python 3.10 or later. Local imports, contact sheets, and redaction require ffmpeg. Ask your assistant to check the environment first. Local-only mode skips Mobbin. Your AI tool’s data policies still apply.</li>
-<li>For online search, connect <a href="https://docs.mobbin.com/mcp/clients/overview">Mobbin MCP</a> with your own authorized account. Check <a href="https://docs.mobbin.com/mcp/introduction">plan eligibility</a> and <a href="https://docs.mobbin.com/ai-credits">credit usage for deep search</a>. If you see a payment prompt, check the account and plan or switch to your own screenshots.</li>
-<li>Open <code>index.html</code>. Start with the findings (调研结论). Tables covering the same four or more products support linked filters. Select 显示全部 to bring back all images. PDF exports include all products. Open 设计分析 for trade-offs and 竞品完整流程 for original screens. Review permissions before sharing.</li></ol>
-<details><summary>How can I use this skill in other projects?</summary><p>Copy the complete <code>mobbin-competitor-research</code> folder to <a href="https://developers.openai.com/codex/skills/">~/.agents/skills/ for Codex</a> or <a href="https://code.claude.com/docs/en/skills">~/.claude/skills/ for Claude Code</a>. Keep the scripts and references folders. Back up any existing copy. Start a new session and ask for the skill by name.</p></details>
-<details><summary>How do I check a recommendation?</summary><p>Pick one finding and verify it against the original screenshot. Check that the products address the same task and that versions stay separate. Look for trade-offs, conditions, and a test that could change the recommendation. For feedback, describe the question, the unhelpful finding, and what you needed instead. Keep private screenshots to yourself.</p></details>
-<footer class="note">The trial package contains the skill, its scripts, and this guide. It includes no accounts, credentials, or real product screenshots.</footer></section>
+:root{--blue:#0f0eff;--ink:#121831;--muted:#515e78;--line:#e1e4ef;--wash:#f4f6ff}
+*{box-sizing:border-box}
+body{margin:auto;max-width:1192px;padding:0 44px 52px;color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+h1,h2,p{margin:0}
+header,.row,.brand,nav,.tabs{display:flex;align-items:center;gap:10px}
+header,.row{justify-content:space-between}
+header{border-bottom:1px solid var(--line);height:72px}
+.brand{font-weight:660;letter-spacing:-.02em}
+svg{flex:none;vertical-align:middle}
+a,summary:hover{color:var(--blue);text-underline-offset:3px}
+nav{gap:3px}
+button,textarea,select{font:inherit;color:inherit;background:#fff;border-radius:7px}
+button,summary,select{cursor:pointer}
+button{border:0;padding:7px 12px;color:var(--muted);font-size:14px;font-weight:550}
+button:hover,button[aria-pressed=true]{background:#ededff;color:var(--blue)}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+h1{font-size:clamp(29px,3vw,38px);line-height:1.25;letter-spacing:-.04em;margin:34px 0 10px}
+h2{font-size:19px;line-height:1.4;letter-spacing:-.02em}
+p,small,footer{color:var(--muted)}
+small,footer{font-size:14px;display:block}
+.tabs{gap:24px;border-bottom:1px solid var(--line);margin:23px 0 26px;flex-wrap:wrap}
+.tabs button{border-radius:0;padding:9px 0;font-size:15px;border-bottom:2px solid transparent;margin-bottom:-1px;background:transparent}
+.tabs button[aria-pressed=true]{border-color:var(--blue);font-weight:650}
+main,.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:48px}
+.pair{grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:14px}
+label{display:block;font-size:14px;font-weight:600;margin:14px 0 5px}
+select,textarea{display:block;width:100%;min-width:0;padding:9px 11px;line-height:1.5;border:1px solid #c8cfe0}
+select{height:44px;text-overflow:ellipsis}
+textarea{resize:vertical}
+#tip{margin:8px 0 0}
+aside{background:var(--wash);padding:21px 24px;border-radius:12px;position:sticky;top:16px}
+#copy{padding:9px 16px;color:white;background:var(--blue);flex:none}
+#copy:hover{background:#0707c4}
+#prompt{font-size:15px;margin:15px 0;white-space:pre-line;user-select:all;line-height:1.67}
+#feedback:not(:empty){display:block;color:var(--blue);margin-top:10px;font-size:14px}
+#next{border-top:1px solid #d8def3;padding-top:14px;color:#363d59;font-size:14px}
+details{border-bottom:1px solid var(--line)}
+summary{font-weight:550;padding:15px 0}
+details p{margin:0 0 13px;max-width:82ch}
+#more{border:0}
+#more summary{color:var(--blue);font-size:14px;padding-bottom:0}
+#more label{margin-top:10px}
+#help{margin-top:32px;border-top:1px solid var(--line)}
+#help details:first-child summary{color:var(--blue)}
+#example{padding:0 0 6px;max-width:800px}
+#example p{margin:10px 0}
+table{width:100%;border-collapse:collapse;font-size:15px;text-align:left}
+th,td{padding:8px 12px;border-bottom:1px solid var(--line)}
+th{background:var(--wash)}
+code{color:var(--ink);font-size:.92em}
+footer{margin-top:24px}
+@media(max-width:930px){body{padding:0 24px 40px}main{gap:24px}.pair{gap:8px}aside{padding:18px}}
+@media(max-width:820px){main{display:block}aside{margin-top:22px;position:static}.tabs{gap:5px 18px;margin:19px 0 22px}h1{margin-top:23px}header{height:64px}}
+@media(max-width:540px){body{padding:0 18px 40px}.brand{font-size:14px;gap:6px}nav button{padding:7px 8px}.tabs{display:grid;grid-template-columns:1fr 1fr;gap:2px 12px}.tabs button{font-size:14px;line-height:1.4;height:100%}h2{font-size:17px}aside{padding:16px}.row{flex-wrap:wrap}th,td{padding:7px}#copy{padding:8px 12px}}
+@media(max-width:380px){.pair{display:block}.brand svg{display:none}}
+</style></head>
+<body>
+<header>
+<div class="brand"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#0f0eff" stroke-width="2.1" stroke-linejoin="round"><path d="M2 7l10-5 10 5-10 5z" fill="#0f0eff"/><path d="m2 12 10 5 10-5M2 17l10 5 10-5"/></svg><span data-zh="Mobbin 竞品 UI 调研" data-en="Mobbin UI Research"></span></div>
+<nav aria-label="语言 / Language"><button id="zh" lang="zh-CN">中文</button><button id="en" lang="en">English</button></nav>
+</header>
+<h1 data-zh="你想比较哪一步交互？" data-en="Which interaction do you want to compare?"></h1>
+<p data-zh="选一个问题，把指令复制到 Codex 或 Claude Code。你会得到一份能从结论点回原图的中文 HTML 报告。" data-en="Pick a question and paste the prompt into Codex or Claude Code. You’ll get one HTML report in Chinese with links back to the original screens."></p>
+<a id="preview" href="#demo" style="display:inline-block;margin-top:6px;font-size:14px" data-zh="先看看报告怎么写 ↓" data-en="Preview a sample finding ↓"></a>
+<div class="tabs" role="group" aria-label="调研题目 / Research question">
+<button data-zh="额度用完 · 两张图试用" data-en="Usage limit · 2 screens"></button>
+<button data-zh="10 家 AI 会员定价" data-en="Pricing · 10 AI products"></button>
+<button data-zh="搜索无结果" data-en="Empty search results"></button>
+<button data-zh="自定义问题" data-en="Your own question"></button>
+</div>
+<main>
+<section>
+<h2 data-zh="1　设置调研范围" data-en="1　Set the scope"></h2>
+<div class="pair">
+<div><label for="tool" data-zh="工具" data-en="AI tool"></label><select id="tool"><option>Codex</option><option>Claude Code</option></select></div>
+<div><label for="source" data-zh="允许使用的资料" data-en="Allowed sources"></label>
+<select id="source" aria-describedby="tip">
+<option data-zh="只用我的截图" data-en="My screenshots only"></option>
+<option data-zh="只查 Mobbin" data-en="Mobbin only"></option>
+<option data-zh="截图 + Mobbin" data-en="Screenshots + Mobbin"></option>
+<option data-zh="截图 + 官网 + 已授权的 Mobbin" data-en="Screens + official sites + Mobbin"></option>
+</select></div></div>
+<small id="tip" aria-live="polite"></small>
+<label for="context" data-zh="产品和使用场景" data-en="Product and context"></label>
+<textarea id="context" rows="2"></textarea>
+<label for="goal" data-zh="你要做的决定" data-en="Decision to make"></label>
+<textarea id="goal" rows="3"></textarea>
+<details id="more"><summary data-zh="指定产品、平台和其他要求" data-en="Products, platforms, and constraints"></summary>
+<label for="apps" data-zh="产品和平台（可留空）" data-en="Products and platforms (optional)"></label>
+<textarea id="apps" rows="3"></textarea>
+<label for="limit" data-zh="其他要求（可留空）" data-en="Other requirements (optional)"></label>
+<textarea id="limit" rows="3"></textarea>
+</details>
+</section>
+<aside>
+<div class="row"><h2 data-zh="2　复制调研指令" data-en="2　Copy the prompt"></h2>
+<button id="copy" data-zh="复制指令" data-en="Copy prompt"></button></div>
+<span role="status" id="feedback"></span>
+<div id="prompt" tabindex="0"></div>
+<p id="next"></p>
+</aside>
+</main>
+<section id="help">
+<details id="demo"><summary data-zh="报告里能看到什么？看一段虚构的额度提示示例" data-en="What will I get? See a fictional usage limit example in translation"></summary>
+<div id="example">
+<strong data-zh="如果恢复时间可预测，先试在升级按钮旁写出具体时间。" data-en="If the reset time is predictable, test showing it next to the upgrade button."></strong>
+<table>
+<thead><tr><th data-zh="产品" data-en="App"></th><th data-zh="提示原文" data-en="Message"></th><th data-zh="可见操作" data-en="Action"></th></tr></thead>
+<tbody><tr><td data-zh="甲" data-en="A"></td><td data-zh="今日额度已用完" data-en="You’ve used today’s free allowance."></td><td data-zh="升级" data-en="Upgrade"></td></tr>
+<tr><td data-zh="乙" data-en="B"></td><td data-zh="今日额度已用完，明早 9 点恢复" data-en="You’ve used today’s free allowance. It resets tomorrow at 9 AM."></td><td data-zh="升级" data-en="Upgrade"></td></tr></tbody></table>
+<p data-zh="明确时间可能方便用户安排下次使用。如果额度会浮动，写死时间可能误导用户。" data-en="An exact time may help users plan when to return. If the reset time varies, a precise promise could mislead them."></p>
+<p data-zh="只改提示文案，请两组用户说出何时能继续免费使用。若答对的比例没有提高，先不推广。" data-en="Change only the message and ask both groups when free access returns. Hold off on rollout if the share of correct answers doesn’t increase."></p>
+</div></details>
+<details><summary data-zh="截图放在哪？一张图能看出什么？" data-en="Where do screenshots go? What can one screen tell me?"></summary>
+<div lang="zh-CN"><p>解压后，在和 <code>mobbin-competitor-research</code> 同级的「素材」文件夹里，按产品分开放图。没有「素材」就新建。试用包不附带真实截图。</p><p><code>素材/产品甲（iOS）/01.png</code><br><code>素材/产品乙（iOS）/01.png</code></p><p>一张图能说明当时可见的内容。要判断点按后的变化，请补同一版本、同一次操作的前后截图，按顺序编号。不同平台、版本或案例分目录存放。</p></div>
+<div lang="en"><p>Unzip the project. Create a folder named <code>素材</code> next to <code>mobbin-competitor-research</code> if missing. The download includes no real product screenshots.</p><p><code>素材/App A (iOS)/01.png</code><br><code>素材/App B (iOS)/01.png</code></p><p>One screen documents a single state. To show a change, include numbered before and after screens from the same session and version. Keep platforms, versions, and examples in separate folders.</p></div></details>
+<details id="compare"><summary data-zh="什么时候用 Mobbin 官方 Skills？没有账号能用吗？" data-en="How does this fit with Mobbin’s skills? Do I need an account?"></summary>
+<div lang="zh-CN"><p>找页面、查流程或做单页改版，试试 <a href="https://github.com/mobbin/skills">Mobbin 官方 Skills</a>。这个独立项目用同一套问题比较多家产品，把差异、设计取舍、验证建议和原图放进一份报告。只用自己的截图无需 Mobbin 账号。</p><p>在线查图需要用自己的账号授权 <a href="https://docs.mobbin.com/mcp/introduction">Mobbin MCP</a>，支持 Pro、Team 和 Enterprise 套餐。没有权限时改选「只用我的截图」。请勿在指令中填写密钥。</p></div>
+<div lang="en"><p>Try the <a href="https://github.com/mobbin/skills">official Mobbin skills</a> for screen references, flow searches, or redesigns. This independent project compares products on the same task and connects trade-offs and proposed tests to screenshots in one report. Your own screenshots require no Mobbin account.</p><p>Online screen search needs an authorized <a href="https://docs.mobbin.com/mcp/introduction">Mobbin MCP</a> connection on a Pro, Team, or Enterprise plan. Without access, choose “My screenshots only”. Keep credentials out of prompts.</p></div></details>
+<details><summary data-zh="找不到 Skill，或者导入截图失败？" data-en="Skill missing or screenshot import failed?"></summary>
+<div lang="zh-CN"><p>先确认工具打开的是解压后的整个项目。把这句话发给助手检查环境。</p><p>请检查当前目录能否读到 mobbin-competitor-research/SKILL.md、Python 是否为 3.10 或以上，以及是否有 ffmpeg。若缺少依赖，请给我适合本机的安装步骤。</p><p>想长期使用，把整个技能目录复制到 Codex 的 <code>~/.agents/skills/</code> 或 Claude Code 的 <code>~/.claude/skills/</code>。先备份同名目录，再重开会话，按名称调用。</p></div>
+<div lang="en"><p>Open the extracted project root in your AI tool. Send this diagnostic prompt.</p><p>Check that you can read mobbin-competitor-research/SKILL.md and find Python 3.10+ and ffmpeg. If anything is missing, give me installation steps for this computer.</p><p>For reuse, copy the entire skill folder to <code>~/.agents/skills/</code> for Codex or <code>~/.claude/skills/</code> for Claude Code. Back up any existing copy, then start a new session and request the skill by name.</p></div></details>
+<details><summary data-zh="怎么核对报告里的结论？" data-en="How do I verify a finding?"></summary>
+<div lang="zh-CN"><p>从「调研结论」选一条建议，去「竞品对比」核对相同任务，再点「设计分析」的局部图，到「竞品完整流程」看原图、来源和缺失步骤。脚本检查引用和顺序。文字、金额和版本要回到原图核实，设计动机只能作为推测。</p><p>各表覆盖相同的 4 家及以上产品时，可多选联动筛选。点「显示全部」恢复配图。导出 PDF 包含全部产品。</p></div>
+<div lang="en"><p>Pick a finding in 调研结论. Compare the same task in 竞品对比. Open a detail in 设计分析 and check the full screen, source, and missing steps in 竞品完整流程. Scripts check references and sequence. Verify wording, prices, and versions by hand. Treat intent as a hypothesis.</p><p>Tables with the same four or more products support linked filters. Select 显示全部 to restore images. PDF exports include all products.</p></div></details>
+</section>
+<footer data-zh="指南只在本机拼接文字。发送给 AI 前请先脱敏，遵守所用工具的数据规则。报告内嵌原图，分享前请核对授权和遮挡效果。" data-en="This page builds the prompt locally. Redact sensitive data before sending it to your AI tool and follow its data policy. The report embeds full screenshots. Check permissions and redactions before sharing."></footer>
 <script>
-const get=id=>document.getElementById(id);
-const texts=['context','goal','apps','limit'].map(get);
-const cnExamples=texts.map(x=>x.value);
-const enExamples=[
- 'We are building an AI assistant. Free users need to understand what they can do with a subscription.',
- 'How should we price individual plans and group features into tiers? Where do users see upgrade offers? When they reach a limit, how do products offer waiting, buying more credits, or upgrading? Recommend what to try first.',
- 'Compare ChatGPT, Claude, Gemini, Grok, Perplexity, Manus, Microsoft Copilot, Mistral Vibe, Suno, and ElevenLabs. Separate desktop web from mobile apps and distinguish iOS from Android.',
- 'Use US individual plans. Distinguish monthly and annual billing, trials, renewals, and add-ons. Cite every row. Use historical screens only for interaction patterns. Flag missing evidence.'
+'use strict';
+const $=id=>document.getElementById(id);
+const fields=['context','goal','apps','limit'];
+const tabs=[...document.querySelectorAll('.tabs button')];
+const ten='ChatGPT, Claude, Gemini, Grok, Perplexity, Manus, Microsoft Copilot, Mistral Vibe, Suno, ElevenLabs';
+const examples=[
+ [
+  ['我们在做 AI 助手，用户用完了免费额度。','提示里要不要写明恢复时间？比较各家的提示原文和可见操作。','选两款产品，比较同一平台的额度用完提示。','每家先看一张图，不推断点击后的结果。'],
+  ['Our AI assistant has a free usage limit.','Should the message show the reset time? Compare the exact wording and visible actions.','Compare two products on the same platform at the free limit.','Start with one screen per product. Do not infer what happens after a tap.']
+ ],
+ [
+  ['我们在为 AI 助手设计个人会员，想让用户看懂升级后能多做什么。','首版怎么分档、定价和引导购买？比较主动购买入口和用量不足时的提示，区分等待、加购与升级。',ten+'。电脑网页、桌面客户端、iOS、Android 分开比较。','美国个人版。分清月付、年付总额、试用、续费和加购。逐行附出处与日期，旧图只分析当时的交互。'],
+  ['We’re designing individual plans for an AI assistant. Users need to understand what an upgrade unlocks.','How should we price the first tiers and introduce upgrades? Compare voluntary purchases with prompts at the usage limit. Distinguish waiting, top-ups, and upgrades.',ten+'. Separate web, desktop apps, iOS, and Android.','US individual plans. Distinguish monthly prices, annual totals, trials, renewals, and add-ons. Cite and date each row. Historical screens only show past interactions.']
+ ],
+ [
+  ['用户在手机上搜索内容，第一次没有找到结果。','先帮用户改关键词，还是推荐相近内容？比较原词是否保留、重试入口和推荐位置。','比较同一手机平台上的搜索无结果页。','只有看到重试前后的画面，才描述变化。'],
+  ['A mobile search returns no matches.','Should we help users edit the query or suggest related content first? Check the original query, retry actions, and suggestion placement.','Compare empty search results on the same mobile platform.','Describe changes only when both the before and after screens are available.']
+ ],
+ [['','','',''],['','','','']]
 ];
-const ui=[...document.querySelectorAll('main h2,main label,#source option,#copy')];
-const cnLabels=ui.map(el=>el.textContent);
-const enLabels=['Research brief','AI assistant','Sources','My screenshots only, no Mobbin','Mobbin search only, requires access','Start with my screenshots, fill gaps with Mobbin','Screenshots and official sources, plus Mobbin if authorized','Product, users, and context','Decision to make','Products and platforms (edit the ten examples or leave blank)','Other constraints (optional)','Prompt for your AI assistant','Copy prompt'];
-const cnTitle=document.title;
-let english=false;
-const edited=new Set();
-for(const el of texts)el.addEventListener('input',()=>edited.add(el));
-function changeLanguage(en){
-  english=en;
-  document.documentElement.lang=en?'en':'zh-CN';
-  document.title=en?'Competitive UI Research · Prompt builder':cnTitle;
-  get('en').setAttribute('aria-pressed',String(en));
-  get('zh').setAttribute('aria-pressed',String(!en));
-  document.querySelectorAll('.enCopy').forEach(el=>el.hidden=!en);
-  document.querySelectorAll('.zhCopy').forEach(el=>el.hidden=en);
-  ui.forEach((el,i)=>el.textContent=(en?enLabels:cnLabels)[i]);
-  texts.forEach((el,i)=>{if(!edited.has(el))el.value=(en?enExamples:cnExamples)[i]});
-  update();
-}
-get('en').onclick=()=>changeLanguage(true);
-get('zh').onclick=()=>changeLanguage(false);
-function updateChinese(){
-const mode=get('source').selectedIndex;
-const src=['只用当前文件夹的「素材」目录，禁止联网搜索，缺图请列出。','只用已授权的 Mobbin MCP 搜索。先做普通搜索，缺少权限时请列出需要我提供的截图，不要自行购买。','先看当前文件夹的「素材」目录，只用公开功能词在已授权的 Mobbin 补缺。没有权限时就用现有素材。','先看素材，允许查官方公开资料核对现行规则。需要时可用已授权的 Mobbin 普通搜索补图。只搜索公开产品与功能名称，不上传私人背景。'][mode];
-get('prompt').textContent=['请在 '+get('tool').value+' 中使用 mobbin-competitor-research 技能。若当前目录有 mobbin-competitor-research/SKILL.md，先读取它。','',get('context').value.trim(),get('goal').value.trim(),get('apps').value.trim()?'范围为 '+get('apps').value.trim()+'。':'',get('limit').value.trim(),src,'按同一任务对比，区分观察和推测。给出优先建议、适用条件和推翻它的测试结果。只交付一份内置四节中文 HTML，具体建议默认展开，结论可追到原图。'].filter(Boolean).join('\n');
-get('feedback').textContent='';
-get('tip').textContent=mode===3?'可以用本机截图和公开资料。没有 Mobbin 权限也能用已有截图。':mode===0?'发送前请把对应产品的截图放进「素材」。没有截图时，可切换到 Mobbin 模式。':'请先确认 Mobbin 已接入且具有调用权限。不要把账号或密钥写进指令。';
+const rules=[
+ ['只用当前目录「素材」里的截图，禁止联网搜索。','Use only screenshots in the local 素材 folder. Do not search online.'],
+ ['只用已授权的 Mobbin MCP 普通搜索，不读本地截图。','Use only authorized standard Mobbin MCP search. Do not read local screenshots.'],
+ ['先看「素材」里的截图，只用已授权的 Mobbin MCP 普通搜索补图。','Start with screenshots in 素材. Fill gaps only with authorized standard Mobbin MCP search.'],
+ ['先看「素材」里的截图，可查官方公开资料核对现行规则并标明核对日期。需要时可用已授权的 Mobbin MCP 普通搜索补图。','Start with screenshots in 素材. Verify current terms with public official sources and include the date checked. Use authorized standard Mobbin MCP search for missing screens if needed.']
+];
+const tips=[
+ ['把已脱敏的截图按产品分放在「素材」里。无需 Mobbin 账号。','Place redacted screenshots in 素材, one folder per product. No Mobbin account required.'],
+ ['需先授权 Mobbin MCP。只查图库。','Authorize Mobbin MCP first. Its screens alone cannot verify current prices.'],
+ ['先看「素材」里的截图。没有 Mobbin 权限时，只用现有截图。','Start with 素材. Without Mobbin access, use local screens alone.'],
+ ['允许联网查官网。没有 Mobbin 权限时，仍能用自有截图和官方资料。','Official sites are allowed. Without Mobbin access, use your screenshots and official sources.']
+];
+let lang=0,topic=0;
+const edits=examples.map(()=>({}));
+const expanded=[false,true,false,true];
+const tr=(zh,en)=>lang?en:zh;
+function display(){
+ document.documentElement.lang=tr('zh-CN','en');
+ document.title=tr('Mobbin 竞品 UI 调研 · 使用指南','Mobbin UI Research · Quick start');
+ document.querySelectorAll('[data-zh]').forEach(el=>el.textContent=lang?el.dataset.en:el.dataset.zh);
+ document.querySelectorAll('#help [lang]').forEach(el=>el.hidden=el.lang!==document.documentElement.lang);
+ ['zh','en'].forEach((key,i)=>$(key).setAttribute('aria-pressed',i===lang));
+ tabs.forEach((btn,i)=>btn.setAttribute('aria-pressed',i===topic));
+ fields.forEach((id,i)=>$(id).value=edits[topic][id]??examples[topic][lang][i]);
+ $('context').placeholder=tr('例如，新用户第一次创建项目','Example: A new user creates a project.');
+ $('goal').placeholder=tr('例如，先展示模板还是空白文档？','Example: Should we show templates or a blank document first?');
+ $('more').open=expanded[topic];
+ update();
 }
 function update(){
-  if(!english)return updateChinese();
-  const mode=get('source').selectedIndex;
-  const rule=[
-    'Use only screenshots in the local 素材 folder. Do not search online. List any missing screens.',
-    'Use only authorized Mobbin MCP search. Start with standard search. If access is unavailable, list the screenshots I need to provide. Do not buy anything.',
-    'Start with local screenshots in 素材. Use authorized Mobbin search only to fill gaps, using public feature names. If unavailable, work with the local screenshots.',
-    'Start with local screenshots in 素材. Check current rules against official public sources. If needed, use authorized standard Mobbin search with public product and feature names only. Keep private context out of searches.'
-  ][mode];
-  get('prompt').textContent=[
-    'Use the mobbin-competitor-research skill in '+get('tool').value+'. Read mobbin-competitor-research/SKILL.md first if present in this directory.',
-    ...texts.map(el=>el.value.trim()),rule,
-    'Compare the same task across products. Separate observations from hypotheses. Recommend what to test first, when it applies, and what result would change the decision. Deliver one Chinese HTML report using the built-in four-section template. Show detailed recommendations by default and link findings to the original screenshots.'
-  ].filter(Boolean).join('\n');
-  get('feedback').textContent='';
-  get('tip').textContent=mode===0?'Put your screenshots in the 素材 folder before sending.':mode===3?'You can still use local screenshots and official sources without Mobbin access.':'Check Mobbin access first. Keep credentials out of the prompt.';
+ const mode=$('source').selectedIndex,tool=$('tool').value;
+ const [context,goal,apps,limit]=fields.map(id=>$(id).value.trim());
+ let tip=tips[mode][lang];
+ if(!topic&&!mode)tip=tr('同一平台、同一状态，每款产品各一张。脱敏后按产品分放到「素材」文件夹。无需 Mobbin 账号。','Use one redacted screenshot per product at the same step on the same platform. Save each under 素材/App name/. No Mobbin account needed.');
+ if(topic===1&&mode!==3)tip+=tr(' 旧图只说明当时的价格。要核对现价，请选含官网的选项。',' For current prices, choose the option with official sites.');
+ $('tip').textContent=tip;
+ $('feedback').textContent='';
+ $('prompt').textContent=[
+  tr('请在 '+tool+' 中使用 mobbin-competitor-research。','Use mobbin-competitor-research in '+tool+'.')+
+  tr('若当前目录有 mobbin-competitor-research/SKILL.md，先读它。',' Read mobbin-competitor-research/SKILL.md first if present.'),
+  [context,goal,apps,limit].filter(Boolean).join('\n'),
+  rules[mode][lang]+(mode?tr('只搜索公开产品和功能词，不上传私密背景或截图。缺权限就停止相应搜索，不购买。',' Search only public product and feature names. Keep private context and screenshots out of searches. Stop if access is denied. Do not purchase anything.'):''),
+  tr('没有图时只列所需截图，等我补充。按同一任务比较，分开平台和版本，区分观察与推测。给出优先方案、适用条件和放弃它的标准。按内置四节模板交付一份中文 HTML 报告，展开具体建议，让结论能追到原图。','If no screens are available, list the missing screens and wait. Compare the same task, keep platforms and versions separate, and distinguish facts from hypotheses. Recommend a test, when to use it, and what would rule it out. Deliver one Chinese HTML report with the four built-in sections, expanded recommendations, and links to original screens.')
+ ].filter(Boolean).join('\n\n');
+ $('next').textContent=tr('用 '+tool+' 打开解压后的整个文件夹，粘贴指令。需要 Python 3.10+ 和 ffmpeg。完成后打开 index.html。','Open the extracted folder in '+tool+' and paste the prompt. You’ll need Python 3.10+ and ffmpeg. Open index.html when ready.');
 }
-document.addEventListener('input',update);
-changeLanguage(location.hash==='#en');
-get('copy').onclick=async()=>{
-  const p=get('prompt');
-  try{
-    await navigator.clipboard.writeText(p.textContent);
-    get('feedback').textContent=english?'Copied. Paste it into your assistant.':'已复制，可粘贴到对话。';
-  }catch{
-    const range=document.createRange();
-    range.selectNodeContents(p);
-    const selection=getSelection();
-    selection.removeAllRanges();
-    selection.addRange(range);
-    get('feedback').textContent=english?'Selected. Press ⌘C or Ctrl+C to copy.':'已选中，请按 ⌘C 或 Ctrl+C 复制。';
-  }
+tabs.forEach((btn,i)=>btn.onclick=()=>{
+ expanded[topic]=$('more').open;
+ topic=i;
+ display();
+});
+['zh','en'].forEach((key,i)=>$(key).onclick=()=>{
+ expanded[topic]=$('more').open;
+ lang=i;
+ display();
+});
+fields.forEach(id=>$(id).oninput=()=>{
+ edits[topic][id]=$(id).value;
+ update();
+});
+$('tool').onchange=$('source').onchange=update;
+$('copy').onclick=async()=>{
+ const el=$('prompt');
+ if(!$('goal').value.trim()){
+  $('goal').focus();
+  $('feedback').textContent=tr('先写下你要做的决定，再复制。','Enter a decision before copying.');
+  return;
+ }
+ try{
+  await navigator.clipboard.writeText(el.textContent);
+  $('feedback').textContent=tr('已复制，请粘贴到 ','Copied. Paste into ')+$('tool').value+tr('。','.');
+ }catch{
+  const range=document.createRange();
+  range.selectNodeContents(el);
+  const sel=getSelection();
+  sel.removeAllRanges();
+  sel.addRange(range);
+  $('feedback').textContent=tr('已选中指令。请按 ⌘C 或 Ctrl+C，手机上点「复制」。','Prompt selected. Press ⌘C or Ctrl+C, or tap Copy on mobile.');
+ }
 };
+$('preview').onclick=()=>{$('demo').open=true};
+lang=Number(location.hash==='#en');
+display();
 </script></body></html>
