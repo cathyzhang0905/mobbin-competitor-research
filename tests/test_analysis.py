@@ -1,4 +1,4 @@
-"""Fourth-edition interaction and reasoning rules, using fictional fixtures only."""
+"""Fourth and fifth edition interaction and reasoning rules, using fictional fixtures only."""
 from pathlib import Path
 import json
 import sys
@@ -18,6 +18,7 @@ def sample(language=''):
 class AnalysisTests(unittest.TestCase):
     def setUp(self):
         self.doc = sample()
+        self.doc["version"] = 4  # Keep coverage of the legacy checks.
         self.f = self.doc['findings'][0]
         self.opt = self.f['options'][0]
         self.shots = self.doc['apps'][0]['shots']
@@ -34,7 +35,7 @@ class AnalysisTests(unittest.TestCase):
         for language in ('', '.en'):
             r = sample(language)
             validate(r)
-            self.assertEqual(r['version'], 4)
+            self.assertEqual(r['version'], 5)
             app = r['apps'][0]['app']
             page = render(r, {'own-1-01': app+' 1'}, {'own-1-01': app}, lambda *_: '')
             self.assertEqual(page.count('<h2 '), 4)
@@ -120,3 +121,105 @@ class AnalysisTests(unittest.TestCase):
         doc['scope'] = '2 products, 1 screen'
         with self.assertRaisesRegex(SystemExit, 'Scope'):
             validate(doc)
+
+
+class ProvenanceTests(unittest.TestCase):
+    def setUp(self):
+        self.r = sample()
+        self.f = self.r['findings'][0]
+        self.o = self.f['options'][0]
+        self.a = self.r['advice'][0]
+
+    def pair(self):
+        self.r['scope'] = '1 款产品 · 2 张图'
+        app = self.r['apps'][0]
+        app['shots'].append(dict(app['shots'][0],img='own-1-02'))
+        self.f['refs'].append('own-1-02')
+        self.o.update(refs=self.f['refs'], relation='sequence')
+        self.o['interaction'].update(action='点原词',basis='录屏 A 00:04',feedback='光标可见')
+        p = dict(id='own-1',platform='iOS',session='录屏 A',build='未核实',account='free')
+        event = dict(kind='recording',locator='录屏 A 00:04',action='点原词')
+        event['from'] = 'own-1-01'
+        return {'own-1-01':(p,1,{}),'own-1-02':(p,2,{'event':event})}
+
+    def test_bilingual_detail(self):
+        for lang in ('', '.en'):
+            r = sample(lang)
+            o = r['findings'][0]['options'][0]
+            html = render(r, {'own-1-01':'App 1'}, {'own-1-01':'App'}, lambda *_: '')
+            self.assertIn('href="#q0-o1"',html)
+            for k in ('expected','counter','cost'):
+                self.assertIn(o[k],html)
+            self.assertIn('Supports alternative' if lang else '支持另一解释',html)
+
+    def test_verified_pair(self):
+        manifest = self.pair()
+        validate(self.r,manifest)
+        for k in ('platform','build','account','session'):
+            with self.subTest(k=k),self.assertRaisesRegex(SystemExit,k):
+                manifest['own-1-02'][2][k]='other'
+                validate(self.r,manifest)
+            del manifest['own-1-02'][2][k]
+
+    def test_caption_platform_mismatch(self):
+        manifest = self.pair()
+        shots = self.r['apps'][0]['shots']
+        shots[0]['step'] = 'iOS 旧版，游客'
+        shots[1]['step'] = 'Android 新版，登录后'
+        with self.assertRaisesRegex(SystemExit, '平台'):
+            validate(self.r, manifest)
+        shots[1]['step'] = '查看 Android 下载说明'
+        validate(self.r, manifest)
+
+    def test_action_log(self):
+        manifest = self.pair()
+        ev = manifest['own-1-02'][2]['event']
+        for k in ('kind','action','from','locator'):
+            value = ev.pop(k)
+            with self.assertRaises(SystemExit):
+                validate(self.r,manifest)
+            ev[k] = value
+        ev['locator'] = self.o['interaction']['basis'] = '根据文件名猜测 00:04'
+        with self.assertRaisesRegex(SystemExit,'推测'):
+            validate(self.r,manifest)
+
+    def test_multi_action(self):
+        manifest = self.pair()
+        self.o['interaction']['action'] = manifest['own-1-02'][2]['event']['action'] = '点击搜索再点返回'
+        with self.assertRaisesRegex(SystemExit,'一次操作'):
+            validate(self.r,manifest)
+
+    def test_bad_still(self):
+        for phrase in ('点击原词后自动弹出键盘','Tapping the field opens a keyboard.'):
+            self.o['detail']=phrase
+            with self.assertRaisesRegex(SystemExit,'静态'):
+                validate(self.r)
+
+    def test_unsupported_lift(self):
+        for phrase in ('付费率提高 30%', 'Conversion increased by 40%'):
+            self.o['why']=phrase
+            with self.assertRaisesRegex(SystemExit,'效果数字'):
+                validate(self.r)
+
+    def test_two_predictions(self):
+        self.o['counter']=self.o['expected']+'!'
+        with self.assertRaisesRegex(SystemExit,'预期'):
+            validate(self.r)
+
+    def test_generic_reason(self):
+        self.o['why']='提升用户体验'
+        with self.assertRaisesRegex(SystemExit,'具体分析'):
+            validate(self.r)
+
+    def test_wrong_option(self):
+        self.a['supports']=['missing']
+        with self.assertRaisesRegex(SystemExit,'supports'):
+            validate(self.r)
+        self.pair()
+        self.o.pop('relation')
+        self.o['refs']=['own-1-01']
+        self.o['interaction']={k:v for k,v in self.o['interaction'].items() if k in ('context','recovery','available')}
+        self.f['options'].append(dict(self.o,id='other',refs=['own-1-02']))
+        self.a['supports']=['other']
+        with self.assertRaisesRegex(SystemExit,'不匹配'):
+            validate(self.r)

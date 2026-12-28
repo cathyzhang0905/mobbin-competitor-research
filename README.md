@@ -26,14 +26,14 @@ ChatGPT 列功能，Gemini 把 AI 和云存储打包，Manus 让用户选每月�
 
 ChatGPT 的 iOS 指引里，两处都有入口。旧版 Claude 把升级提示放在输入框上方。设置页方便主动查找，输入框旁的提示更及时，也可能打断写作。
 
-**先试哪一处**　保留设置入口。额度用完时，两组都保留草稿、显示恢复时间，只给一组加升级按钮。比较两组用户中订阅并完成原任务的比例。若只有点击增加，或重复购买变多，就暂停推广。
+**先测什么**　保留设置入口，比较两种限额提示。一组看到「稍后再试」，另一组看到「下午 4 点恢复」。两组都能升级，也都保留草稿。分别给出下午 3 点和 5 点的交稿时间，看谁能用最低成本按时完成。
 
 <details>
-<summary><b>设计分析 · 首月优惠和年付折算，今天到底扣多少？</b></summary>
+<summary><b>设计分析 · 积分用完了，为什么突出加购？</b></summary>
 
-![报告节选，ElevenLabs 首月价与续费价、Suno 年付和月付的界面与取舍](assets/report-local/why.png)
+![旧版 Perplexity 的加购按钮与升档提示，两种设计解释和验证方法](assets/report-local/why.png)
 
-ElevenLabs 把续费价写在首月价下方。Suno 的年付页同时显示月均价和全年总额。请用户分别说出今天和下次扣款的金额，就知道哪笔费用容易看错。
+旧版 Perplexity 把加购做成按钮，升级 Max 只在说明里提到。这可能方便偶尔超额的人，也可能只是让人更快点下去。把两个选项做得同样醒目，再看谁能一次选对最省钱的方案、继续完成任务。
 
 </details>
 
@@ -60,7 +60,7 @@ ElevenLabs 把续费价写在首月价下方。Suno 的年付页同时显示月�
 | 会员页可以怎么设计？ | 用 [Mobbin 官方 Skills](https://github.com/mobbin/skills) 找界面和流程，参考已有设计改版。 |
 | 为什么优先改这个入口？ | 用本 Skill 对比各家在同一步的做法，结合原图解释设计取舍，给出验证方案。 |
 
-**为什么要看完整流程？** 旧版 Perplexity 先提示购买成功，后来又提示积分不足。截图无法解释原因。验收时，除了确认扣款成功，还要看用户能否继续刚才的任务。
+**为什么要看完整流程？** 旧版 Perplexity 的一张图显示购买成功，另一张提示积分不足。仅凭这两张图，无法确认中间发生了什么。验收时，除了确认扣款成功，还要看用户能否继续刚才的任务。
 
 <a id="start"></a>
 
@@ -215,14 +215,14 @@ ChatGPT lists features. Gemini bundles AI with cloud storage. Manus lets people 
 
 ChatGPT’s iOS guide shows upgrades in settings and chat. An older Claude iOS screen places the offer above the message field. Settings is easy to revisit. A prompt near the cursor may reach people at the right moment or interrupt their writing.
 
-**What to try first** — Keep the settings link, save the draft and show the reset time for both groups. At the usage limit, add an upgrade button for one group. Of those who hit the limit, what share subscribe and finish the task? Pause if clicks alone rise or duplicate purchases increase.
+**What to try first** — Compare “Try again later” with “Your limit resets at 4 PM.” Keep the settings link, upgrade button and saved draft in both versions. Give people either a 3 PM or a 5 PM deadline. Who finishes on time at the lowest cost?
 
 <details>
-<summary><b>Design analysis · What will I pay today and at renewal?</b></summary>
+<summary><b>Design analysis · Why make buying more credits the main action?</b></summary>
 
-![First-month and renewal prices in ElevenLabs, annual and monthly billing in Suno](assets/report-local/why.png)
+![An older Perplexity screen with two explanations for its Add credits button and a test to distinguish them](assets/report-local/why.png)
 
-ElevenLabs puts the renewal price under the first-month offer. Suno shows the monthly equivalent alongside the annual total. Ask people to name both charges, today’s and the next one, to see which is easier to misread.
+An older Perplexity screen gives “Add credits” a button and mentions Max in the text. That may help people who rarely run out, or it may just make the first click faster. Give both options equal prominence in a second version. Compare how often people pick the cheapest suitable option on the first try and finish their task.
 
 </details>
 
@@ -249,7 +249,7 @@ The Chinese report includes 32 screens, 16 from official sources and 16 from his
 | Design a subscription page | Use [Mobbin’s official skills](https://github.com/mobbin/skills) to find screens and flows and redesign a page using those references. |
 | Decide which upgrade prompt to change first | Use this skill to compare the same step across products, explain trade-offs and propose a test backed by screenshots. |
 
-**Why follow the whole flow?** An older Perplexity session shows a successful purchase, then an out-of-credits message. The screens don’t explain why. When testing checkout, verify both that payment went through and that the user could resume the task.
+**Why follow the whole flow?** One historical Perplexity screen shows a purchase confirmation. Another shows an out-of-credits message. We can’t tell what happened in between. When testing checkout, verify both that payment went through and that the user could resume the task.
 
 <a id="start-en"></a>
 

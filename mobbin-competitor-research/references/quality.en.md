@@ -6,7 +6,8 @@ Use the same output directory as picks.json, img/ and report.json.
 python3 "<skill>/scripts/report.py" build "<output>" --deep
 ```
 
-1. Fix validation errors at their source. Never downgrade to bypass checks. The checker verifies references and structure, not what images depict.
-2. Follow every decisive claim through its analysis to the original. Recheck prices, terms, platform, builds, captions and redaction. Compare action evidence against the recording. Switch to parallel views when uncertain.
-3. Check that the alternate explanation predicts something different. State the baseline, measured task outcome, risk, and stopping rule. No invented metrics.
-4. Open index.html offline at desktop and phone widths. Check four sections, diagram links, expanded advice, optional filters, crops, zoom and same-session navigation. Do not share intermediate files.
+1. The script checks structure and references. Fix errors in the source. Reserve `--deep --legacy` for archived reports and disclose which checks were skipped.
+2. Follow each recommendation to the design pattern and original screen. Verify prices, terms, account state, build, caption and redaction. Locate the action in a recording or annotation. Without one, show states side by side.
+3. Reread headings, body text, tables and captions. Remove mixed versions, unsupported causal claims and performance numbers. What would the screen alone leave unanswered?
+4. Distinguish two explanations with one test. Give a baseline, task outcome, downside and stopping rule. Keep predictions separate from measured results.
+5. Open the report offline at desktop and phone widths. Check the four sections, diagram links, expanded advice, filters, crops, zoom and same-session navigation. Keep working files private.

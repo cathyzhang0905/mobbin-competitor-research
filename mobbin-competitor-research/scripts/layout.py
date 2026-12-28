@@ -180,11 +180,17 @@ def render(r, label, prod, data):
     b+=start(0)
     b+='<div class="decision">'+icon('idea')+'<b>'+tr('建议','Recommendation')+'</b><span>'+h(brief.get('decision',tr('当前材料不足以支持具体建议。','Insufficient evidence for a recommendation.')))+'</span></div>'+conclusions(r,tr)+quick
     b+='<details class="checks" open><summary>'+tr('具体建议和验证方法','Recommendations and tests')+'</summary>'
+    targets = {o['id']:(f'q{i}-o{j}',o['name']) for i,f in enumerate(r['findings'])
+               for j,o in enumerate(f.get('options',[]),1) if r.get('version') == 5}
     for x in r['advice']:
         b+='<article><h3>'+h(x['t'])+'</h3><p>'+h(x['why'])+' '+links(x['refs'])+'</p><dl>'
         for title,key in [(tr('适用条件','When to use'),'fit'),(tr('注意事项','Risks'),'avoid'),(tr('怎么验证','Test'),'test'),(tr('看什么结果','Measure'),'metric'),(tr('停止条件','Stop if'),'stop')]:
             b+=line(title,x.get(key))
-        b+='</dl></article>'
+        b+='</dl>'
+        if targets:
+            b+='<div class="related">'+tr('对应做法','See analysis')+'　'+' · '.join(
+                f'<a href="#{targets[key][0]}">{h(targets[key][1])} ↗</a>' for key in x['supports'])+'</div>'
+        b+='</article>'
     if not r['advice']:b+='<p>'+tr('原始记录未提供建议。','No recommendation recorded.')+'</p>'
     b+='</details></section>'+start(1)+'<details class="scope"><summary>'+tr('调研范围、方法和来源','Scope, method and sources')+'</summary><dl>'
     for title,key in [(tr('用户任务','Task'),'task'),(tr('选取理由','Selection'),'selection'),(tr('分析方法','Method'),'method'),(tr('资料来源','Sources'),'basis')]:
@@ -231,12 +237,23 @@ def render(r, label, prod, data):
             b+=f'<div class="option{cls}" id="q{i}-o{j}"><div class="explain"><h4 data-id="{j:02}">'+h(opt['name'])+'</h4><p>'+h(opt['detail'])+'</p>'
             interaction=opt.get('interaction',{})
             b+='<dl>'
+            b+=line(tr('用户场景','Situation'),interaction.get('context'))
             for title,key in [(tr('可选操作','Available actions'),'available'),(tr('执行动作','Action'),'action'),(tr('界面反馈','Feedback'),'feedback'),(tr('退出与恢复','Recovery'),'recovery')]:
                 b+=line(title,interaction.get(key))
-            b+=line(tr('可能原因','Hypothesis'),opt['why'])+'</dl>'
-            b+='<details class="why"><summary>'+tr('设计取舍与验证','Trade-offs and tests')+'</summary><dl>'
-            b+=line(tr('操作依据','Action evidence'),interaction.get('basis'))+line(tr('代价','Cost'),opt['cost'])+line(tr('适用场景','Best fit'),opt['fit'])
-            b+=line(tr('另一种解释','Alternative'),opt.get('alternative'))+line(tr('如何区分','How to tell'),opt.get('check'))+'</dl></details>'
+            if r.get('version') == 5:
+                b+=line(tr('操作依据','Action evidence'),interaction.get('basis'))
+            b+=line(tr('可能原因','Hypothesis'),opt['why'])
+            if r.get('version') == 5:
+                b+=line(tr('代价','Trade-off'),opt['cost'])
+            b+='</dl>'
+            more = tr('另一种解释与验证方法','Alternative and test') if r.get('version') == 5 else tr('设计取舍与验证','Trade-offs and tests')
+            b+='<details class="why"><summary>'+more+'</summary><dl>'
+            if r.get('version') != 5:
+                b+=line(tr('操作依据','Action evidence'),interaction.get('basis'))+line(tr('代价','Cost'),opt['cost'])
+            b+=line(tr('适用场景','Best fit'),opt['fit'])
+            b+=line(tr('另一种解释','Alternative'),opt.get('alternative'))+line(tr('如何区分','How to tell'),opt.get('check'))
+            b+=line(tr('支持原解释','Supports hypothesis'),opt.get('expected'))
+            b+=line(tr('支持另一解释','Supports alternative'),opt.get('counter'))+'</dl></details>'
             groups={owners[z]['app']:owners[z] for z in refs}
             b+='<div class="proof">'+links(refs,len(groups)==1)
             for group in groups.values():

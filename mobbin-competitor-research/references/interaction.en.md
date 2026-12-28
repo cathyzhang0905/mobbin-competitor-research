@@ -32,3 +32,12 @@ Connect a visible cue to a specific decision and a possible effect. Treat busine
 - **Recommendation**　Measure correct answers among exposed participants and track mistaken beliefs that payment is mandatory. Stop if accuracy fails to rise or misunderstanding increases.
 
 Replace vague experience claims with a discriminating observation. When evidence is weak, specify the smallest follow-up.
+
+## Review one decision at a time
+
+1. Match the task and starting point. Compare voluntary browsing with browsing, and an interrupted task with another interrupted task. Compare exceptions separately. Do not count taps from screenshots alone.
+2. Name the visible cue, such as the primary button, a preselected interval or a disabled alternative. State which choice becomes easier for which user, what it costs someone else and when the opposite design would fit. A business explanation needs a distinct observable prediction.
+3. Check the exit that matters. At checkout distinguish receipt, entitlement, balance and successful task completion. In an editor check draft, cursor and retry. Record only relevant states. For loading and failures look for feedback, repeat submission and recovery. A missing capture does not prove a missing feature.
+4. Apply the opposite-design test. If the explanation would also justify the opposite treatment unchanged, revise it. A test must report two distinguishable predictions. If neither result separates the explanations, specify what evidence is still needed. Do not assert measured impact.
+
+**Worked example.** A primary top-up button with a secondary plan link may help occasional users restart a task without comparing subscriptions. Regular users could miss the cheaper long-term plan. The button may simply attract the first tap. Compare this hierarchy with equal emphasis, keeping prices and actions identical. Use occasional and recurring tasks with known costs. More correct first choices and completed tasks support decision help. Faster first taps alone support visibility. Stop if recurring users buy the wrong option more often.

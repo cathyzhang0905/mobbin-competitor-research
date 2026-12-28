@@ -1,10 +1,10 @@
 # Report fields and example
 
-Write version 4. Use lang en for English or zh-CN for Chinese. Preserve interface quotes verbatim. This fictional single-screen example shows the minimum structure.
+Write version 5. Use lang en for English or zh-CN for Chinese. Preserve interface quotes verbatim. This fictional single-screen example shows the minimum structure.
 
 ```json
 {
-  "version": 4,
+  "version": 5,
   "title": "Retrying an empty search",
   "date": "2026-12-01",
   "scope": "1 product, 1 screen",
@@ -31,7 +31,7 @@ Write version 4. Use lang en for English or zh-CN for Chinese. Preserve interfac
         {
           "name": "Keep the query",
           "detail": "The field still shows the previous query.",
-          "why": "The visible word may help people spot a typo.",
+          "why": "Seeing the previous query may help users locate the typo.",
           "cost": "There is no editing hint.",
           "fit": "Small corrections to a query.",
           "refs": [
@@ -41,10 +41,14 @@ Write version 4. Use lang en for English or zh-CN for Chinese. Preserve interfac
           "height": 20,
           "interaction": {
             "available": "Query field visible. No separate retry button shown.",
-            "recovery": "No exit state captured."
+            "recovery": "No exit state captured.",
+            "context": "A search with a one-letter typo returns no results."
           },
-          "alternative": "The text could be a read-only label explaining the results.",
-          "check": "Tap inside the word and try inserting a character. If navigation is required, in-place editing is unsupported."
+          "alternative": "The text may help people remember the search topic without helping them spot the error.",
+          "check": "Show or hide the previous query on otherwise identical results pages. Ask users to recall the topic and identify the error.",
+          "id": "keep-query",
+          "expected": "More people identify the typo correctly.",
+          "counter": "Topic recall improves but error detection does not."
         }
       ]
     }
@@ -97,7 +101,10 @@ Write version 4. Use lang en for English or zh-CN for Chinese. Preserve interfac
       "avoid": "Sensitive queries on shared devices",
       "test": "Use the same typo, vary only whether the field retains the query.",
       "metric": "Compare successful searches and accidental resubmissions.",
-      "stop": "Pause if completion fails to improve or accidental repeats rise."
+      "stop": "Pause if completion fails to improve or accidental repeats rise.",
+      "supports": [
+        "keep-query"
+      ]
     }
   ],
   "missing": [
@@ -106,6 +113,17 @@ Write version 4. Use lang en for English or zh-CN for Chinese. Preserve interfac
   "lang": "en"
 }
 ```
+
+## Evidence for new reports
+
+- Give each option a unique lowercase id, starting with a letter, using letters, digits and hyphens. Add interaction.context for the decision situation. Keep available and recovery factual. Make hypotheses explicit in why and alternative. Give one check and distinct observable outcomes in expected and counter. Never fill gaps with generic benefit claims.
+- Each recommendation names option ids in supports. Every cited screen must belong to one of those options and every option must supply a cited screen. Inspect the actual detail manually. A shared image alone does not establish relevance.
+- A sequence covers one action between two adjacent frames. Split longer paths into pairs, reusing the shared frame. In picks.json set session, platform, build and account on the group or individual screens. Use a stable anonymous session label, never personal identifiers. Mark unknown attributes honestly. If continuity is uncertain, use parallel. On the second screen store event from the original action log. Allowed kinds are recording with a timestamp, note with a specific user annotation, or marker with an explicit flow gesture. Copy action and locator exactly to interaction.action and interaction.basis. Describe the visible change in feedback. Never infer a gesture from file order.
+
+Example metadata for a documented recording, merged into the existing group and its second screen respectively
+
+    {"session":"run-A","platform":"iOS","build":"unknown","account":"free"}
+    {"event":{"from":"own-1-01","kind":"recording","locator":"Run A 00:05","action":"Tap the query"}}
 
 ## Evidence and grouping
 

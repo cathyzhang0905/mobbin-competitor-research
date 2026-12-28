@@ -2,11 +2,11 @@
 
 仅使用一份纵向文档。一级目录固定为调研结论、竞品对比、设计分析、竞品完整流程。brief.decision 和 advice 只放第一节，方法和表格在第二节，问题与做法在第三节，逐步原图、来源和各流程缺失画面在第四节。missing 保留在底稿供复核。
 
-样例为虚构占位内容，仅演示结构。应换成实际任务和图号。新报告用 version 4，lang 选 zh-CN 或 en，正文与所选语言一致，产品名、界面原文按图保留。图少时只陈述能确认的事实。
+样例为虚构占位内容，仅演示结构。应换成实际任务和图号。新报告用 version 5，lang 选 zh-CN 或 en，正文与所选语言一致，产品名、界面原文按图保留。图少时只陈述能确认的事实。
 
 ```json
 {
-  "version": 4,
+  "version": 5,
   "title": "搜索无结果时怎么继续？",
   "date": "2026-12-01",
   "scope": "1 款应用，1 个页面",
@@ -33,7 +33,7 @@
         {
           "name": "保留输入词",
           "detail": "搜索框仍显示上次输入。",
-          "why": "拼写错一字时，显示原词可能让人更容易定位错字。",
+          "why": "保留原词可能让用户更容易定位错字。",
           "cost": "没提示怎么改。",
           "fit": "常要微调关键词的搜索。",
           "refs": [
@@ -43,10 +43,14 @@
           "height": 20,
           "interaction": {
             "available": "输入框显示原词，未见单独的重试按钮。",
-            "recovery": "未拍到编辑或返回后的状态。"
+            "recovery": "未拍到编辑或返回后的状态。",
+            "context": "用户搜错一个字，结果为空。"
           },
-          "alternative": "也可能仅用于说明本次搜索内容，输入框未必可编辑。",
-          "check": "点原词中间，看能否就地插入字符。若必须返回前页，只能确认原词可供核对。"
+          "alternative": "原词可能只帮助回忆搜过什么，未必更容易找到错字。",
+          "check": "同一错字、同一结果页，只改变是否显示原词。请用户复述搜索主题并指出错字。",
+          "id": "keep-query",
+          "expected": "更多人能准确指出错字。",
+          "counter": "只有主题回忆率提高，找错字的比例不变。"
         }
       ]
     }
@@ -99,7 +103,10 @@
       "avoid": "共享设备上需考虑历史输入隐私。",
       "test": "保持可编辑和光标行为相同，仅改变是否保留原词。请两组用户纠正同一个错字。",
       "metric": "记录成功改词并找到目标的比例，另看误提交旧词的比例。",
-      "stop": "若成功率未提高或误提交增加，暂不推广。"
+      "stop": "若成功率未提高或误提交增加，暂不推广。",
+      "supports": [
+        "keep-query"
+      ]
     }
   ],
   "missing": [
@@ -109,9 +116,18 @@
 }
 ```
 
-## 第四版交互与推理
+## 新报告的证据要求
 
-每种做法都写 interaction.available、recovery 和 alternative、check。多图须标 parallel 或 sequence。只在 sequence 中填写 action、basis 和 feedback，三项缺一不可。具体判断见 [交互分析](interaction.md)。建议还要写 fit、avoid、test、metric、stop，只能引用已分析的图。旧版只用于读取。英文版的空单元格可用 Not seen、Unverified、Not covered 或 Not applicable。
+- 每种做法用唯一 id，小写字母开头，仅含小写字母、数字、短横线。interaction.context 写当时要做的决定。available 和 recovery 只写可见状态或缺失证据。why 与 alternative 是假设。check 写同一个验证方法，expected 与 counter 分别写支持两种解释的不同可观察结果。
+- 建议用 supports 列出做法 id。所引原图必须属于这些做法，每种做法都要有图被引用。再人工核对原图是否真的展示了建议借鉴的那个细节。
+- sequence 只写一次动作和相邻两图。长流程按相邻图对拆，可复用中间图。在 picks.json 的组或单图写 session、platform、build、account。session 是同次记录的匿名编号，账号只写状态。未知版本如实标明，连续性不明改 parallel。第二张图在原清单中加 event，只能来自带时间点的录屏 recording、用户明确的操作说明 note 或带手势标记的流程 marker。原样抄 action 和 locator 到 interaction.action 与 interaction.basis，feedback 写可见变化。文件排序不能证明动作。
+
+例子中的两行分别合入已有组和第二张图，实际填写时须能回查操作记录。
+
+    {"session":"记录甲","platform":"iOS","build":"未知","account":"免费"}
+    {"event":{"from":"own-1-01","kind":"recording","locator":"录屏甲 00:05","action":"点击搜索词"}}
+
+只在 sequence 中填写 action、basis 和 feedback，三项缺一不可。具体判断见 [交互分析](interaction.md)。建议还要写 fit、avoid、test、metric、stop。英文版的空单元格可用 Not seen、Unverified、Not covered 或 Not applicable。
 
 ## 原图与判断
 
@@ -157,7 +173,7 @@ id 使用 prices、entries、mobile 或 panel- 开头的小写英文编号，不
 
 示例为一个 option 的局部字段，其余字段按上方最小示例填写。
 
-    {"relation":"sequence","interaction":{"available":"可改词","action":"删掉末字","basis":"示例录屏 00:04","feedback":"末字消失","recovery":"未见退出状态"},"refs":["own-1-01","own-1-02"],"previews":[{"img":"own-1-01","caption":"甲应用 · 修改前","box":[0,5,100,35]},{"img":"own-1-02","caption":"甲应用 · 修改后","box":[0,5,100,35]}]}
+    {"relation":"sequence","interaction":{"context":"纠正错字","available":"可见原词","action":"点击搜索词","basis":"录屏甲 00:05","feedback":"输入框中出现光标","recovery":"未见退出状态"},"refs":["own-1-01","own-1-02"],"previews":[{"img":"own-1-01","caption":"甲应用 · 点击前","box":[0,5,100,35]},{"img":"own-1-02","caption":"甲应用 · 点击后","box":[0,5,100,35]}]}
 
 - 表格 panel 也可加 previews，表后可加 after，每组 1–3 张，图号必须在本表某行 sources 以 #图号 引用。lead 是图组标题。summary 是对比表展开按钮名，第一张默认打开，省略则整表常显。brief.sources 可列选样资料，格式为 [[名称,公开 HTTPS 链接]]。
 - 一个问题的配图数和去重产品数由脚本计算，含对照。它们只说明对比范围。支持结论的家数只以 refs 为准。对照说明在分析末尾紧跟原图链接，适合解释何时要换另一种做法。

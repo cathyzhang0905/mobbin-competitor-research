@@ -197,3 +197,8 @@ html:lang(en) .moretable>summary:after{content:'Show table'}
 html:lang(en) .moretable[open]>summary:after{content:'Hide table'}
 html:lang(en) .info dt{white-space:normal}
 @media(max-width:760px){html:lang(en) .herohead span:before{content:'Swipe'}}
+.related{font-size:13px;line-height:1.9;margin-top:9px;color:var(--gray)}
+.related a{color:var(--blue);display:inline-block}
+.option:target{scroll-margin-top:84px}
+.option:target .explain h4{color:var(--blue)}
+.option .why>summary{color:var(--blue);font-weight:520}

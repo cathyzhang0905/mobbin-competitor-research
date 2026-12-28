@@ -28,7 +28,7 @@ Use only permitted material. Stay offline for screenshot-only tasks. Use designa
 
 ## 06 · Analyze the interaction
 
-Follow [Interaction analysis](references/interaction.en.md). Record the starting task, visual hierarchy, available choices, feedback, exits, recovery, and preserved work. A still supports visible controls only. Require a consistent session and a documented action for a transition. Identify the last supported state.
+Follow [Interaction analysis](references/interaction.en.md). Start at the user's decision. Trace entry, available choices, feedback, failure or exit, and resumption. Check what survives. A still proves only the visible state. Describe undocumented changes side by side. Pair each documented action with its source in the capture manifest.
 
 ## 07 · Compare approaches
 
@@ -36,15 +36,15 @@ Write captions and a same-task matrix first. Group by what changes the user's de
 
 ## 08 · Explain design choices
 
-Link one visible cue to a plausible mechanism for a particular user. Identify the cost and conditions. Offer a competing explanation and a test that could distinguish the two. Use `why / cost / fit / alternative / check` as in [Interaction analysis](references/interaction.en.md). State uncertainty. Never claim the team's intent from screens.
+Connect one visible choice to a user's constraint, a decision and a possible outcome. Name the cost and who bears it. Treat business incentives as hypotheses. Propose another explanation. Describe what you would expect to observe under each explanation in the same test. When the evidence cannot discriminate, name the smallest useful observation. See [worked example](references/interaction.en.md).
 
 ## 09 · Recommend a test
 
-Lead with one change, at most three. Cite the supporting screens. State fit, exceptions, baseline, single change, completion metric, risk, and stopping rule. Keep predicted effects separate from observations. Do not invent thresholds.
+Lead with one change, three at most. Link each to a specific pattern and the screens showing the relevant detail. Explain when it transfers and when to avoid it. Vary one factor against a baseline. Measure task completion and a downside. State when to stop without inventing thresholds.
 
 ## 10 · Build the report
 
-Follow [Schema and example](references/report.en.md). Use version 4 and `"lang":"en"` for English. Use the blue and white template with four sections.
+Follow [Schema and example](references/report.en.md). Use version 5 and `"lang":"en"` for English. Use the blue and white template with four sections.
 
 1. **Findings**　Lead with the recommendation. Keep tests expanded. Use a clickable flow diagram only for ordered stages. No screenshots here.
 2. **Comparison**　Explain scope and method once. Align factual rows by task and platform. Cite prices individually.

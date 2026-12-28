@@ -3,7 +3,7 @@ from urllib.parse import urlparse
 import re
 
 
-def validate(report):
+def validate(report, sources=None):
     shots = {s['img']:(a['app'],s.get('example',''),i)
              for a in report['apps'] for i,s in enumerate(a['shots'])}
     def require(ok, message):
@@ -64,7 +64,7 @@ def validate(report):
         names=[row['cells'][0].strip().casefold() for row in panel['rows']]
         require(len(set(names))==len(names),panel['title']+'：同名样本请标明版本或平台差异')
     findings=report['findings']
-    detailed = report.get('version') == 4
+    detailed = report.get('version') in (4, 5)
     require(report.get('lang', 'zh-CN') in ('zh-CN', 'zh', 'en'), 'lang 应为 zh-CN 或 en')
     if detailed:
         covered = {m for f in findings for m in f['refs'] + f.get('contrast', {}).get('refs', [])}
@@ -130,3 +130,96 @@ def validate(report):
     if counts:
         require(sum(counts.values())==len(findings) and 2<=len(counts)<=6 and max(counts)==len(counts)
                 and max(counts.values())<=2,'流程图应覆盖全部结论，按 1 起连续排列，每步一至两个节点。没有先后关系时请省略所有 node。')
+
+    if report.get('version') == 5:
+        review(report, sources, require, normalized)
+
+# These are narrow checks for contradictions. The author must still inspect the screens.
+def review(report, sources, require, norm):
+    choices = {}
+    placeholder = {'', 'na', 'unknown', 'none', '未核实', '待定', '未知', '视情况而定',
+                   '提升用户体验', '改善使用体验', '提升体验', '优化体验', 'improveux',
+                   'improvetheuserexperience', 'improveuserexperience', 'abtest', '做ab测试看看'}
+    def specific(value):
+        return isinstance(value, str) and norm(value) not in placeholder
+    def check_result(value, ctx):
+        if re.search(r'(?:转化率|付费率|留存率|conversion|retention).{0,12}(?:提升了?|提高了?|增长了?|下降了?|increased|grew|rose|fell)\s*(?:by\s*)?\d+(?:\.\d+)?\s*[%％]', value, re.I):
+            require(False, ctx+'：效果数字请另列独立数据来源，不写入读图判断 / No performance claims from screens')
+    def check_still(value, ctx):
+        for phrase in re.split(r'[。！？\n]|\. ', value):
+            if re.search(r'未见|未拍|无法|不确定|未知|未核实|不能确认|未记录|未验证|unknown|unverified|not (?:shown|recorded|verified)|unclear', phrase, re.I):
+                continue
+            require(not re.search(r'(?:点击|点按|轻触|按下|滑动).{0,14}(?:后|就|即|自动).{0,12}(?:出现|弹出|显示|跳转|进入|返回|打开|消失)|(?:tap(?:ping|ped)?|click(?:ing|ed)?|swip(?:e|ing)).{0,36}\b(?:opens?|opened|reveals?|shows?|returns?|appears?|takes?)\b',phrase,re.I),
+                    ctx+'：静态画面不能断言操作结果 / Unsupported transition')
+
+    # Only explicit metadata in the step label is comparable. A screen can mention
+    # other platforms in its copy, and signing in can itself be the recorded event.
+    labels = {s['img']:s.get('step','') for a in report['apps'] for s in a['shots']}
+    def platform_label(value):
+        match = re.match(r'^\s*[（(【\[]?\s*(iOS|Android|安卓|Web|网页)(?=$|[\s，,、)）】\]/·:]|旧版|新版|端|版)',value,re.I)
+        if not match:
+            return None
+        name = match.group(1).casefold()
+        return {'安卓':'android','网页':'web'}.get(name,name)
+
+    def verify_event(o, info):
+        ctx = o['name']
+        require(len(o['refs']) == 2, ctx+'：一次操作只关联相邻两图，多个动作请拆分')
+        left, right = o['refs']
+        require(sources and left in sources and right in sources,ctx+'：缺原始操作清单')
+        p,i,a = sources[left]
+        q,j,b = sources[right]
+        require(p['id'] == q['id'] and j == i+1, ctx+'：操作需同组相邻两图')
+        for key in ('session','platform','build','account'):
+            first, last = a.get(key,p.get(key)), b.get(key,q.get(key))
+            require(isinstance(first,str) and first.strip() and first == last,
+                    ctx+'：请核对同一记录的 '+key)
+            if key == 'session':
+                require(specific(first),ctx+'：未确认同一次操作，改为并列')
+        platforms = {platform_label(labels[m]) for m in o['refs']}
+        platforms.add(platform_label(a.get('platform',p.get('platform'))))
+        require(len(platforms - {None}) <= 1,ctx+'：步骤标题与平台不一致，请核对原始记录 / Conflicting platforms')
+        event = b.get('event')
+        require(isinstance(event,dict) and event.get('from') == left and
+                event.get('kind') in ('recording','note','marker'),ctx+'：需录屏、操作说明或流程标记')
+        loc = event.get('locator')
+        require(specific(loc) and loc == info['basis'] and specific(event.get('action'))
+                and event['action'] == info['action'],ctx+'：动作及出处必须与清单一致')
+        require(not re.search(r'文件名|猜测|推测|无操作|没有操作|filename|guessed|inferred|no (?:action|record)',loc,re.I),
+                ctx+'：推测不能充当操作依据')
+        if event['kind']=='recording':
+            require(re.search(r'\d+:[0-5]\d',loc),ctx+'：录屏必须带时间点')
+        require(not re.search(r'(?:再|随后|然后)(?:点|按|滑)|\bthen (?:tap|click|press|swipe)', info['action'],re.I),
+                ctx+'：一个步骤只能描述一次操作')
+
+    for f in report['findings']:
+        for o in f['options']:
+            ctx = o['name']
+            key = o.get('id')
+            require(isinstance(key,str) and re.fullmatch('[a-z][a-z0-9-]*',key)
+                    and key not in choices,ctx+'：做法 id 缺失或重复')
+            choices[key] = set(o['refs'])
+            info = o['interaction']
+            require(specific(info.get('context')),ctx+'：缺少用户场景 context')
+            if o.get('relation') == 'sequence':
+                verify_event(o, info)
+            else:
+                for field in [o['detail'],info['available'],info['recovery'],info['context']]:
+                    check_still(field,ctx)
+            for k in ('why','alternative','check','expected','counter','cost','fit'):
+                require(specific(o.get(k)),ctx+'：需要具体分析 '+k)
+            require(norm(o['expected']) != norm(o['counter']),ctx+'：两种解释须给出可区分的预期')
+            for k in ('detail','why','alternative'):
+                check_result(o[k],ctx)
+        for k in ('d','t','meaning'):
+            check_result(f.get(k,''),f['topic'])
+    for a in report['advice']:
+        keys = a.get('supports')
+        require(isinstance(keys,list) and keys and all(isinstance(k,str) and k in choices for k in keys)
+                and len(keys)==len(set(keys)), '建议须用 supports 指向具体做法')
+        refs = set(a['refs'])
+        require(all(choices[k] & refs for k in keys) and refs <= set.union(*(choices[k] for k in keys)),
+                '建议引用与所选做法不匹配')
+        for field in ('why','test','metric','stop'):
+            require(specific(a.get(field)), '建议缺少明确的 '+field)
+        check_result(a['why'],a['t'])

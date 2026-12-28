@@ -190,8 +190,12 @@ def fetch():
 def build():
     os.makedirs(SH, exist_ok=True)
     r, e = load('report.json'), []
-    if 'version' in r and (type(r['version']) is not int or r['version'] not in (1,2,3,4)):
-        sys.exit('报告版本应为数字，新报告请用 4')
+    if 'version' in r and (type(r['version']) is not int or r['version'] not in (1,2,3,4,5)):
+        sys.exit('报告版本应为数字，新报告请用 5')
+    if r.get('version') != 5:
+        if '--deep' in sys.argv and '--legacy' not in sys.argv:
+            sys.exit('旧版底稿未执行第五版核验。请升级底稿，复现旧报告时明确加 --legacy。')
+        print('兼容旧报告，未执行第五版交互与推理检查。', file=sys.stderr)
     for k in ('title', 'date', 'scope', 'findings', 'table', 'apps', 'advice', 'missing'):
         if k not in r: e.append('缺 ' + k)
     if e: sys.exit('\n'.join(e))
@@ -297,7 +301,7 @@ def build():
                 continue
             check_refs(cell.get('refs'), context, w['app'])
     if e: sys.exit('没通过检查：\n' + '\n'.join(e))
-    deep = '--deep' in sys.argv[3:] or 'brief' in r or r.get('version') in (2,3,4)
+    deep = '--deep' in sys.argv[3:] or 'brief' in r or r.get('version') in (2,3,4,5)
     def need(obj, fields, context):
         for key in fields.split():
             if not isinstance(obj.get(key),str) or not obj[key].strip(): e.append(f'{context} 缺 {key}')
@@ -321,7 +325,7 @@ def build():
             need(x,'topic meaning limit',x['t'])
         for a in r['advice']:
             need(a,'fit avoid test metric',a['t'])
-    if r.get('version') in (3,4) or '--deep' in sys.argv[3:]:
+    if r.get('version') in (3,4,5) or '--deep' in sys.argv[3:]:
         need(r.get('brief',{}),'method','调研方法')
         for x in r['findings']:
             need(x,'question',x['t'])
@@ -385,8 +389,8 @@ def build():
                 elif not (url.startswith("https://") and urlparse(url).hostname and not urlparse(url).username and not urlparse(url).password and not re.search(r"\s",url)):
                     sys.exit(k+" 出处应为公开 HTTPS 链接或本报告中的截图")
     from evidence import validate
-    validate(r)
-    if r.get('version') == 4:
+    validate(r, sources)
+    if r.get('version') in (4,5):
         for finding in r['findings']:
             for option in finding['options']:
                 if option.get('relation') == 'sequence':
