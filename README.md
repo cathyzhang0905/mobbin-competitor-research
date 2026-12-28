@@ -25,7 +25,7 @@
 
 </details>
 
-<details>
+<details open>
 <summary><b>02　竞品对比　｜　同样的预算，三家分别给了什么？</b></summary>
 
 ![筛选 ChatGPT、Grok 和 Manus 后的网页会员价格、用量和额外费用。](assets/report-local/compare.png)
@@ -247,7 +247,7 @@ Someone who needs one more image before a deadline may care most about how long 
 
 </details>
 
-<details>
+<details open>
 <summary><b>02　Comparison · What does the same budget buy across three products?</b></summary>
 
 ![The web pricing table filtered to ChatGPT, Grok and Manus.](assets/report-local/compare.png)
