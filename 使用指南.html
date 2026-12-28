@@ -1,0 +1,41 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>竞品调研助手 · 开始试用</title>
+<style>
+*{box-sizing:border-box}body{color:#13233b;margin:auto;font:16px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;max-width:1120px;padding:42px 5% 64px;overflow-wrap:anywhere}h1,h2,p{margin:0 0 12px}h1{font-size:clamp(26px,4vw,39px);line-height:1.3}h2{font-size:21px;margin-top:26px}main{display:grid;grid-template-columns:1fr 1fr;gap:5%;align-items:start}aside{background:#edf3ff;border-radius:14px;padding:22px 24px;margin:26px 0 0}aside h2{margin-top:0}label{font-size:14px;font-weight:bold;display:block;margin-top:14px}a{color:#0f0eff}small,.note{font-size:14px;color:#52647e}textarea,input,select,button{font:inherit;color:inherit;width:100%;background:white;border:1px solid #c1cde1;border-radius:8px;padding:9px 11px;display:block}textarea{resize:vertical;line-height:1.65}select{padding-right:25px}input:focus,textarea:focus,select:focus{outline:2px solid #244fc0}button{background:#0f0eff;color:white;cursor:pointer;font-weight:600;margin-top:12px}button:hover{background:#123990}#feedback{display:block;min-height:25px}code{font-size:14px}details{padding:14px 0;border-top:1px solid #dbe3ef}summary{cursor:pointer;font-weight:600}ol{padding-left:22px}li{margin:6px 0}footer{margin-top:22px}#prompt{background:white;padding:16px;border-radius:8px;white-space:pre-line;user-select:all} @media(max-width:760px){main{display:block}aside{padding:16px}body{padding-top:25px}}
+</style></head><body><h1>你想通过竞品调研，做什么决定？</h1>
+<p>把你在做的产品、用户遇到的问题和想比较的功能说清楚。下方会生成一段可以直接交给 Codex 或 Claude Code 的指令。</p>
+<p class="note">这个页面只在本机拼接文字，不保存输入。复制到 AI 工具前，请去掉公司名、客户信息和敏感数据。</p>
+<main><div><h2>填写调研背景</h2>
+<label for="tool">使用工具</label><select id="tool"><option>Codex</option><option>Claude Code</option></select>
+<label for="source">素材来源</label><select id="source"><option>我提供截图，不用 Mobbin</option><option>用 Mobbin 搜索，需要相应付费权限</option><option>先看截图，再用 Mobbin 补充</option><option>截图与官方公开资料，可用已授权的 Mobbin 补图</option></select>
+<label for="context">产品、用户和场景</label><textarea id="context" rows="2">我们在做一款 AI 助手，想让免费用户看懂开会员后能多做什么。</textarea>
+<label for="goal">这次需要决定什么</label><textarea id="goal" rows="3">个人会员怎么分档、怎么定价？用户在哪里看到购买入口？用量不够时，各家如何引导用户等待、加购或升级？请给出首版建议。</textarea>
+<label for="apps">产品和平台（示例选了 10 家，可改或留空）</label><input id="apps" value="ChatGPT、Claude、Gemini、Grok、Perplexity、Manus、Microsoft Copilot、Mistral Vibe、Suno、ElevenLabs。电脑网页和手机 App 分开比较，iOS 与 Android 分列">
+<label for="limit">其他限制（可留空）</label><input id="limit" value="美国个人版。分清月付、年付、试用、续费与加购。每行附出处，历史截图只分析交互。缺证据请注明。"></div>
+<aside><h2>复制给你的 AI 助手</h2><div id="prompt"></div><button id="copy">复制调研指令</button><small id="feedback" role="status"></small><small id="tip"></small></aside></main>
+<details id="compare"><summary>什么时候用这个助手，什么时候用 Mobbin 官方 Skill？</summary>
+<p>如果要找设计参考、改一张已有的页面，优先试 <a href="https://github.com/mobbin/skills" target="_blank" rel="noreferrer">Mobbin 官方 Skill</a>。官方支持查找页面和流程、比较做法、引用参考，还能针对已有界面提供改版和前后对照。</p>
+<p>如果要决定会员入口怎么做，用这份调研助手。它会把电脑端和手机端放进一份报告，区分用户主动找会员和额度用完时看到提示，比较两种入口各自适合的场景，提出验证办法。</p>
+<ul><li>每次只交付一份报告。点流程图中的「手机端入口」看各家做法，再点局部图核对完整界面。没有先后关系的发现会并列展示。</li><li>生成前检查图号、步骤顺序和样本数等。已经分开标记的版本不能串成一条流程。版本标注、图中文字和设计动机仍需人工复核。</li><li>可以用自己的截图。需要在线搜索时，仍须有相应的 Mobbin 权限。</li></ul>
+<p class="note">以上按官方公开说明和本助手的生成规则比较，未做两套工具的性能或准确率测试。</p></details>
+<h2>第一次使用</h2>
+<ol><li>将试用包解压到本机。打开 Codex 或 Claude Code，选中解压后的文件夹，把刚才复制的指令发过去。指令会让助手先读取随包附带的 Skill，无需全局安装。</li>
+<li>使用截图时，把有权使用且已去除隐私的截图放在解压目录里的「素材」文件夹。例如 <code>素材/产品甲/01.png</code> 和 <code>素材/产品甲/02.png</code>。一个产品的两条流程分两个目录，如「产品甲（首次进入）」和「产品甲（再次进入）」。优先保留进入前、操作前后、结果和失败后的状态。可换成其他产品，并同步改上面的产品名。</li>
+<li>本机需有 Python 3.10 或以上。导入自己的截图、生成拼图或打码需要 ffmpeg。可以先让助手检查，缺少时按本机环境安装。只给本地截图时不调用 Mobbin，模型读图仍需遵守所用 AI 工具的数据规则。</li>
+<li>在线查图需接入 <a href="https://docs.mobbin.com/mcp/clients/overview">Mobbin MCP</a> 并用你自己的账号授权，支持 <a href="https://docs.mobbin.com/mcp/introduction">Pro、Team 或 Enterprise</a>。<a href="https://docs.mobbin.com/ai-credits">深度搜索涉及额度</a>。若收到付费提示，先核对登录账号和套餐，也可以直接改用自己的截图。</li>
+<li>打开输出的 <code>index.html</code>。先看调研结论。各表的产品相同且至少有 4 家时，可多选比较。筛选时只看表格，点「显示全部」恢复配图。导出 PDF 始终包含全部产品。再在「设计分析」按问题看不同做法、原因和截图。要追查前后步骤，打开「竞品完整流程」。只有看到的画面才算事实，设计动机要看推测标记。未经确认不要公开截图及报告。</li></ol>
+<details><summary>想在其他项目中重复使用？</summary><p>把整个 <code>mobbin-competitor-research</code> 文件夹复制到 <a href="https://developers.openai.com/codex/skills/">Codex 的 ~/.agents/skills/</a> 或 <a href="https://code.claude.com/docs/en/skills">Claude Code 的 ~/.claude/skills/</a> 下，保留 scripts 和 references。若有同名目录，先备份再决定是否替换。重新打开会话，直接说「用 mobbin-competitor-research 帮我调研……」。</p></details>
+<details><summary>怎样判断报告能不能拿去做设计？</summary><p>抽查一个关键结论。确认截图真的支持这句话，再对照另一家产品，检查是否比较了同一任务、是否混入其他版本。最后看建议有没有说明在你的约束下，哪些做法要放弃，以及下一轮怎么验证。希望反馈时，请说明原始问题、哪条结论没用、还想看到什么。无需发送任何私密截图。</p></details>
+<footer class="note">试用包只包含技能、生成脚本和这份说明。没有附带账号、授权信息或真实产品截图。</footer>
+<script>
+const get=id=>document.getElementById(id);
+function update(){
+const mode=get('source').selectedIndex;
+const src=['只用当前文件夹的「素材」目录，禁止联网搜索，缺图请列出。','只用已授权的 Mobbin MCP 搜索。先做普通搜索，缺少权限时请列出需要我提供的截图，不要自行购买。','先看当前文件夹的「素材」目录，只用公开功能词在已授权的 Mobbin 补缺。没有权限时就用现有素材。','先看素材，允许查官方公开资料核对现行规则。需要时可用已授权的 Mobbin 普通搜索补图。只搜索公开产品与功能名称，不上传私人背景。'][mode];
+get('prompt').textContent=['请在 '+get('tool').value+' 中使用 mobbin-competitor-research 技能。若当前目录有 mobbin-competitor-research/SKILL.md，先读取它。','',get('context').value.trim(),get('goal').value.trim(),get('apps').value.trim()?'范围为 '+get('apps').value.trim()+'。':'',get('limit').value.trim(),src,'按同一任务对比，区分观察和推测。给出优先建议、适用条件和推翻它的测试结果。只交付一份内置四节中文 HTML，具体建议默认展开，结论可追到原图。'].filter(Boolean).join('\n');
+get('feedback').textContent='';
+get('tip').textContent=mode===3?'可以用本机截图和公开资料。没有 Mobbin 权限也能用已有截图。':mode===0?'发送前请把对应产品的截图放进「素材」。没有截图时，可切换到 Mobbin 模式。':'请先确认 Mobbin 已接入且具有调用权限。不要把账号或密钥写进指令。';
+}
+document.addEventListener('input',update);update();
+get('copy').onclick=async()=>{
+const p=get('prompt');try{await navigator.clipboard.writeText(p.textContent);get('feedback').textContent='已复制，可粘贴到对话。'}catch{const range=document.createRange();range.selectNodeContents(p);const s=getSelection();s.removeAllRanges();s.addRange(range);get('feedback').textContent='已选中，请按 ⌘C 或 Ctrl+C 复制。'}};
+</script></body></html>

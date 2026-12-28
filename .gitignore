@@ -1,0 +1,14 @@
+*
+!/.gitignore
+!/README.md
+!/使用指南.html
+!/mobbin-competitor-research/
+!/mobbin-competitor-research/SKILL.md
+!/mobbin-competitor-research/references/
+!/mobbin-competitor-research/references/*.md
+!/mobbin-competitor-research/scripts/
+!/mobbin-competitor-research/scripts/*.py
+!/mobbin-competitor-research/scripts/*.css
+!/mobbin-competitor-research/scripts/*.js
+!/tests/
+!/tests/test_report.py
