@@ -2,91 +2,147 @@
 
 # Mobbin 竞品 UI 调研
 
-[English ↓](#english)　·　[查看报告](#sample)　·　[快速开始](#start)　·　[下载 Skill](https://github.com/cathyzhang0905/mobbin-competitor-research/raw/refs/heads/main/downloads/mobbin-competitor-research.zip)
+[English ↓](#english) · [示例报告](#sample) · [快速开始](#start) · [调研指令](#prompts) · [安装指南](#setup) · [下载 Skill](https://github.com/cathyzhang0905/mobbin-competitor-research/raw/refs/heads/main/downloads/mobbin-competitor-research.zip)
 
-用 Mobbin 或自己的截图对比竞品交互，让 AI 生成一份 HTML 调研报告。**每条建议都能点回原图。**
+用 Mobbin 或自有截图对比竞品交互，生成离线 HTML 报告。**每条建议都能查回原图**。
 
 <a id="sample"></a>
 
-## 01 · 效果展示
+## 01 · 示例报告
 
-### 10 款 AI 产品的会员定价与升级入口
+### 10 款 AI 产品如何引导用户升级会员？
 
-> 我们在做 AI 助手的会员页。每月 20 美元，怎么让用户看懂这笔钱买到了什么？
+> 月费都在 20 美元左右，哪一档够用？
 
 ![报告节选，ChatGPT Plus、Google AI Pro 和 Manus Pro 在相近价位展示的不同权益](assets/report-local/plans.png)
 
-**月费都在 20 美元左右，三家卖点却不同。** ChatGPT 列出可用的模型和工具，Gemini 把云存储放在价格下方，Manus 让用户直接选每月的积分数。
+ChatGPT 列功能，Gemini 把 AI 和云存储打包，Manus 让用户选每月的积分数。看到「每月 4,000 积分」，用户可能还会问，**这够我做几份报告？**
 
-**怎么验证**　如果你的产品也按积分收费，可以在积分数旁标出生成一份报告的预计消耗。让用户按自己一周的工作量选套餐，看他们能否选出最便宜又够用的那一档。
+**怎么验证**　让两组用户按同一份周计划选套餐。只给一组看每份报告预计消耗的积分，看哪组有更多人一次就选中够用又最便宜的那一档。
 
-**再看手机端，升级按钮放在哪儿？**
+### 升级入口放在设置页，还是聊天页？
 
 ![报告节选，ChatGPT 和 Claude 在 iOS 上的会员入口，以及两种位置的取舍](assets/report-local/phones.png)
 
-ChatGPT 的 iOS 指引展示了聊天页和设置页两个入口。Claude 的历史界面把升级提示放在输入框上方。设置页方便主动查找，输入框上方更接近用户提问的时刻。验证入口位置时，除了点击率，还要看有多少人升级后完成了刚才的任务。
+ChatGPT 的 iOS 指引里，两处都有入口。旧版 Claude 把升级提示放在输入框上方。设置页方便主动查找，输入框旁的提示更及时，也可能打断写作。
+
+**先试哪一处**　保留设置入口。额度用完时，两组都保留草稿、显示恢复时间，只给一组加升级按钮。比较两组用户中订阅并完成原任务的比例。若只有点击增加，或重复购买变多，就暂停推广。
 
 <details>
-<summary><b>看设计分析 · 首月优惠和年付折算，用户看得懂这次要扣多少钱吗？</b></summary>
+<summary><b>设计分析 · 首月优惠和年付折算，今天到底扣多少？</b></summary>
 
 ![报告节选，ElevenLabs 首月价与续费价、Suno 年付和月付的界面与取舍](assets/report-local/why.png)
 
-ElevenLabs 把续费价写在首月价下方。Suno 的年付页同时显示月均价和全年总额。可以请用户用自己的话回答「今天扣多少？下次扣多少？」看哪一笔最容易被误读。
+ElevenLabs 把续费价写在首月价下方。Suno 的年付页同时显示月均价和全年总额。请用户分别说出今天和下次扣款的金额，就知道哪笔费用容易看错。
 
 </details>
 
 <details>
-<summary><b>看对比表 · 从 10 款里单独挑出 ChatGPT、Grok 和 Manus</b></summary>
+<summary><b>竞品对比 · 单看 ChatGPT、Grok 和 Manus 的价格与用量</b></summary>
 
 ![筛选后的个人会员价格、用量、年付和额外费用对比表](assets/report-local/compare.png)
 
 </details>
 
 <details>
-<summary><b>看调研结论 · 从第一次看到升级入口，到付款后回到原任务</b></summary>
+<summary><b>调研结论 · 从看到升级提示到回到原任务</b></summary>
 
 ![报告开头的建议和可跳转到各项分析的流程图](assets/report-local/overview.png)
 
 </details>
 
-以上节选来自《AI 产品会员体系与定价》。原报告包含 32 张网页和手机 App 截图。价格以采集时为准，历史截图只用于分析当时的交互。
+《AI 产品会员体系与定价》共 32 张图，16 张来自官方页面或示例，16 张来自 Mobbin 的历史 iOS 记录。价格以采集时为准。未实际付款，无转化数据。
 
-## 02 · 核心功能
+## 02 · 与 Mobbin 官方 Skills 的区别
 
-| 你想了解什么 | 报告怎么呈现 |
+| 你要解决的问题 | 适合用什么 |
 | --- | --- |
-| 该选哪些竞品 | 按用户要完成的任务选样，说明选取理由 |
-| 各家有什么不同 | 同一步的界面并排看，网页、桌面端、iOS、Android 分开比较 |
-| 点完以后发生什么 | 还原入口、操作、反馈和返回路径，标明哪一步缺少画面 |
-| 为什么这样设计 | 从按钮位置、文案或默认选项提出解释，同时考虑其他可能 |
-| 自己的产品先改什么 | 给出一项优先建议，写明怎么验证、什么时候该停 |
-| 判断依据在哪 | 点流程图看分析，点图号查原图，同一条记录可以前后翻看 |
+| 会员页可以怎么设计？ | 用 [Mobbin 官方 Skills](https://github.com/mobbin/skills) 找界面和流程，参考已有设计改版。 |
+| 为什么优先改这个入口？ | 用本 Skill 对比各家在同一步的做法，结合原图解释设计取舍，给出验证方案。 |
 
-## 03 · 为什么用这个 Skill
-
-[Mobbin 官方 Skills](https://github.com/mobbin/skills) 适合找设计参考、探索页面和流程。这个 Skill 接着帮你做评审前的比较和判断。
-
-比如，同样是引导升级，入口不同，用户想知道的事也可能不同。
-
-- **主动打开会员页**　多付这笔钱，我能多用哪些功能？
-- **写到一半用完了额度**　还要等多久？现在付钱，能接着写吗？
-
-这会影响你把什么放在第一行。会员页可以先列权益，额度提示则值得先试着写清恢复时间和升级后的可用额度。
+**为什么要看完整流程？** 旧版 Perplexity 先提示购买成功，后来又提示积分不足。截图无法解释原因。验收时，除了确认扣款成功，还要看用户能否继续刚才的任务。
 
 <a id="start"></a>
 
-## 04 · 安装与配置
+## 03 · 快速开始
 
-1. **选工具。** 本地使用请[下载完整项目](https://github.com/cathyzhang0905/mobbin-competitor-research/archive/refs/heads/main.zip)，解压后打开 `使用指南.html`。网页端支持导入时，上传 [Skill 压缩包](https://github.com/cathyzhang0905/mobbin-competitor-research/raw/refs/heads/main/downloads/mobbin-competitor-research.zip)。
-2. **选资料。** 可以直接附上脱敏截图，也可以[连接 Mobbin MCP](https://docs.mobbin.com/mcp/clients/overview) 查找页面和流程。
-3. **说清楚要做的决定。** 复制下面的一条指令，换成你的产品和问题。
+1. **安装**　本地使用请[下载完整项目](https://github.com/cathyzhang0905/mobbin-competitor-research/archive/refs/heads/main.zip)，解压并打开 `使用指南.html`，选择你的工具。支持导入的网页端可用 [Skill 压缩包](https://github.com/cathyzhang0905/mobbin-competitor-research/raw/refs/heads/main/downloads/mobbin-competitor-research.zip)。[查看安装要求](#setup)
+2. **准备资料**　按产品、平台和版本分组附上脱敏截图，注明操作或录屏时间点。也可以[连接 Mobbin MCP](https://docs.mobbin.com/mcp/clients/overview) 找图。
+3. **复制指令**　换成你的产品和问题，连同截图一起发给 AI。
+
+```text
+用 mobbin-competitor-research，只看附件里的三组会员页截图。
+我们按积分收费。用户能看出每月能做几份报告吗？
+对比三家怎么解释用量。给出一项优先建议、对应原图和验证方法。
+```
+
+<a id="prompts"></a>
+
+## 04 · 调研指令示例
 
 <details>
-<summary>查看 9 款本地工具的安装位置和 3 个网页端的使用条件</summary>
+<summary><b>会员定价</b></summary>
 
-生成完整报告需要看图、运行 Python 3.10+ 和写出 HTML 的能力。导入截图和遮挡敏感信息需要 ffmpeg 或 Pillow。以下是配置指引，尚未逐个客户端实测。
+```text
+用 mobbin-competitor-research 调研 10 款 AI 产品的美国个人会员。
+用已授权的 Mobbin 找界面，去官网核对价格并注明日期。网页和 App 分开写。
+比较权益、升级入口、试用和续费。首版只能做一个入口，你建议放在哪？
+```
 
-**安装到已有项目**　在解压目录运行下面的命令，按表替换工具代号，填入已有项目路径。安装器保留不同版本的本地文件。Kimi Code CLI 使用 Git 项目根目录。
+</details>
+
+<details>
+<summary><b>新手引导</b></summary>
+
+```text
+用 mobbin-competitor-research 分析附件里三款笔记 App 的首次使用截图和操作记录。
+从打开 App 到写下第一句话，哪些步骤能跳过？在哪一步介绍模板最少打断写作？
+```
+
+</details>
+
+<details>
+<summary><b>搜索无结果</b></summary>
+
+```text
+用 mobbin-competitor-research 比较附件里的搜索无结果页。
+用户能直接修改关键词吗？哪些操作可以从图上确认，哪些还需要实测？
+```
+
+</details>
+
+<details>
+<summary><b>和自己的产品对比</b></summary>
+
+```text
+用 mobbin-competitor-research，只看附件里的录屏截图和操作说明。
+第一组是我们的产品，另外两组是竞品。关闭升级弹窗后，草稿和光标还在吗？
+只选一处值得改的地方，告诉我怎么验证。
+```
+
+</details>
+
+## 05 · 报告结构
+
+报告固定四节。点图号可查看原图。
+
+| 章节 | 能回答什么问题 |
+| --- | --- |
+| 调研结论 | 先改哪一处？怎么判断有效？什么情况下该停？ |
+| 竞品对比 | 为什么选这几家？同一步在不同平台上有何差异？ |
+| 设计分析 | 哪个细节可能改变用户的选择？代价是什么？还有别的解释吗？ |
+| 竞品完整流程 | 从哪里进入，点了什么，出现什么反馈，能否返回？哪一步缺少证据？ |
+
+<a id="setup"></a>
+
+## 06 · 安装与兼容性
+
+生成完整报告时，AI 工具需要能看图、运行 Python 3.10+ 和创建 HTML 文件。导入和遮挡图片需 ffmpeg 或 Pillow。以下工具未逐一实测。
+
+<details>
+<summary><b>本地安装 · Codex、Claude Code、Cursor 等 9 款工具</b></summary>
+
+[下载完整项目](https://github.com/cathyzhang0905/mobbin-competitor-research/archive/refs/heads/main.zip)并解压。在解压目录运行下面的命令，把 `cursor` 换成对应代号，路径换成已有项目的根目录。Kimi Code CLI 需要 Git 项目根目录。安装器不会覆盖不同版本。
 
 ```bash
 python3 install.py cursor --project "/path/to/project"
@@ -104,58 +160,28 @@ python3 install.py cursor --project "/path/to/project"
 | [Antigravity IDE](https://antigravity.google/docs/skills/?tab=ide) | `antigravity` | `.agents/skills/` |
 | [Kiro IDE](https://kiro.dev/docs/skills/) | `kiro` | `.kiro/skills/` |
 
-**网页端**　[ChatGPT](https://help.openai.com/en/articles/20001066-skills-in-chatgpt) · [Claude (Web)](https://support.claude.com/en/articles/12512180-use-skills-in-claude) · [Manus](https://help.manus.im/en/articles/14753565-how-to-share-and-use-skills-in-manus)。ChatGPT 需确认工作区接受该格式，Claude 需开启代码执行和文件创建。仅在工具能读图并执行脚本时生成完整报告。
+</details>
+
+<details>
+<summary><b>网页端导入 · ChatGPT、Claude、Manus</b></summary>
+
+先确认当前账号支持导入 [Skill 压缩包](https://github.com/cathyzhang0905/mobbin-competitor-research/raw/refs/heads/main/downloads/mobbin-competitor-research.zip)。ChatGPT 需核对工作区接受的格式，Claude 需开启代码执行和文件创建。
+
+[ChatGPT](https://help.openai.com/en/articles/20001066-skills-in-chatgpt) · [Claude (Web)](https://support.claude.com/en/articles/12512180-use-skills-in-claude) · [Manus](https://help.manus.im/en/articles/14753565-how-to-share-and-use-skills-in-manus)
 
 </details>
 
-## 05 · 使用示例
-
-**会员与定价**
-
-```text
-用 mobbin-competitor-research 调研 10 款 AI 产品的美国个人会员。
-通过已授权的 Mobbin 找界面，去官网核对价格并注明日期。网页和 App 分开写。
-比较套餐权益、升级入口、试用与续费。如果首版只能做一个升级入口，你建议放在哪里？
-```
-
-**新手引导**
-
-```text
-用 mobbin-competitor-research 看这三款笔记 App 的首次使用截图和操作说明。
-从打开 App 到写下第一句话，哪些步骤必须完成？哪些可以跳过？我们该在哪一步介绍模板？
-```
-
-**单个功能**
-
-```text
-用 mobbin-competitor-research 比较附件里的搜索无结果页。
-如果用户只是打错了一个字，哪种设计最方便他改完再搜？哪些操作还需要实测？
-```
-
-**和自己的产品对比**
-
-```text
-用 mobbin-competitor-research，只看附件。第一组是我们的产品，另外两组是竞品。
-用户关掉升级提示后还想继续写。比较草稿和光标是否保留，建议一个只改一处就能验证的方案。
-```
-
-## 06 · 工作流程
-
-明确问题 → 选择竞品 → 核对原图和操作 → 比较设计取舍 → 提出验证方法 → 生成报告
-
-每次交付一份可以离线打开的 HTML，固定四节。**调研结论 → 竞品对比 → 设计分析 → 竞品完整流程**。
-
 ## 07 · 常见问题
 
-**需要 Mobbin 账号吗？** 用自己的截图可以离线完成。在线搜索需要 Mobbin 授权和可用额度。
+**没有 Mobbin 账号能用吗？** 可以。只用自己的截图即可。在线搜索需要 Mobbin 授权和可用额度。
 
-**怎样提供截图？** 每个产品、平台和版本分组，按操作顺序编号。分析点击或返回时，注明点了哪里，或提供录屏时间点。
+**一张图能看出什么？** 能看入口、文案和布局。要判断点击后的变化，需要同一次操作的连续画面和动作说明。不同版本只做并排对比。
 
-**只有一张图能分析吗？** 可以分析看得见的入口、层级和文案。操作后的变化需要同一次记录的连续画面和动作依据。设计原因会标为推测。
+**工具只能聊天怎么办？** 能看图就可以先整理界面观察。无法运行脚本或创建文件时，只能得到文字草稿。
 
-**工具只能聊天怎么办？** 可以先整理文字观察。生成完整报告还需要能看图、运行 Python 和创建文件。
+**能出英文报告吗？** 可以。默认跟随提问语言，也可以指定中文或英文。
 
-**能分享报告吗？** 可以用浏览器打印为 PDF。报告内嵌图片，分享前请检查隐私和使用权限。默认跟随提问语言，也可以指定中文或英文。
+**能分享给同事吗？** HTML 内嵌截图，也能用浏览器打印成 PDF。分享前请检查隐私和图片使用权限。
 
 Cathy · [Skill 说明](mobbin-competitor-research/SKILL.md) · [交互分析方法](mobbin-competitor-research/references/interaction.md) · [回到顶部 ↑](#zh)
 
@@ -165,91 +191,150 @@ Cathy · [Skill 说明](mobbin-competitor-research/SKILL.md) · [交互分析方
 
 # Mobbin Competitive UI Research
 
-[中文 ↑](#zh)　·　[Sample report](#sample-en)　·　[Quick start](#start-en)　·　[Download skill](https://github.com/cathyzhang0905/mobbin-competitor-research/raw/refs/heads/main/downloads/mobbin-competitor-research.zip)
+[中文 ↑](#zh) · [Sample report](#sample-en) · [Quick start](#start-en) · [Prompts](#prompts-en) · [Setup](#setup-en) · [Download](https://github.com/cathyzhang0905/mobbin-competitor-research/raw/refs/heads/main/downloads/mobbin-competitor-research.zip)
 
-Tell your AI which feature you’re designing. It compares competing flows using Mobbin or your screenshots, explains the trade-offs, and delivers **one HTML report with every recommendation linked to its source screens**.
+Compare competing flows with Mobbin or your own screenshots. Get one offline HTML report with **each recommendation linked to the screens that support it.**
 
 <a id="sample-en"></a>
 
-## 01 · Preview
+## 01 · Sample report
 
-### Pricing and upgrade prompts across 10 AI products
+### How do 10 AI products encourage upgrades?
 
-> We’re designing a $20 monthly plan for an AI assistant. How can we show people what they’re paying for?
+> At around $20 a month, how can people tell which plan covers their needs?
 
 ![Report excerpt showing how ChatGPT, Gemini and Manus present similarly priced plans](assets/report-local/plans.png)
 
-**About $20 a month buys three very different things.** ChatGPT lists models and tools. Gemini puts storage right under the price. Manus lets people choose a monthly credit allowance.
+ChatGPT lists features. Gemini bundles AI with cloud storage. Manus lets people choose a monthly credit allowance. A customer looking at 4,000 credits a month might ask, **“How many reports can I create with that?”**
 
-**What to test**　Show both groups the same plans. Give one group a concrete example of how many credits a report costs. With the same weekly workload, which group is more likely to choose the cheapest plan that covers it?
+**What to test** — Give both groups the same weekly workload. Show just one group the estimated cost per report in credits. Which group is more likely to pick the cheapest suitable plan on the first try?
 
-**Where does the upgrade appear on mobile?**
+### Where should the upgrade button go?
 
 ![Report excerpt comparing upgrade entry points in ChatGPT and a historical Claude iOS screen](assets/report-local/phones.png)
 
-ChatGPT’s iOS guide shows entry points in both chat and settings. An earlier Claude screen places the offer just above the composer. Settings gives people a predictable place to look. The composer puts the offer next to their next question. To test that difference, follow people through the upgrade and check whether they finish the task they started.
+ChatGPT’s iOS guide shows upgrades in settings and chat. An older Claude iOS screen places the offer above the message field. Settings is easy to revisit. A prompt near the cursor may reach people at the right moment or interrupt their writing.
+
+**What to try first** — Keep the settings link, save the draft and show the reset time for both groups. At the usage limit, add an upgrade button for one group. Of those who hit the limit, what share subscribe and finish the task? Pause if clicks alone rise or duplicate purchases increase.
 
 <details>
-<summary><b>Design analysis · Can users tell what they’ll pay today and at renewal?</b></summary>
+<summary><b>Design analysis · What will I pay today and at renewal?</b></summary>
 
 ![First-month and renewal prices in ElevenLabs, annual and monthly billing in Suno](assets/report-local/why.png)
 
-ElevenLabs places the renewal amount under the introductory price. Suno shows both a monthly equivalent and the full annual charge. Ask people what they’ll pay today and what they’ll pay next time. Their answers tell you which line needs work.
+ElevenLabs puts the renewal price under the first-month offer. Suno shows the monthly equivalent alongside the annual total. Ask people to name both charges, today’s and the next one, to see which is easier to misread.
 
 </details>
 
 <details>
-<summary><b>Comparison table · Filter 10 products down to ChatGPT, Grok and Manus</b></summary>
+<summary><b>Comparison · Plans and allowances for ChatGPT, Grok and Manus</b></summary>
 
 ![Plans, allowances, annual charges and add-ons for three selected products](assets/report-local/compare.png)
 
 </details>
 
 <details>
-<summary><b>Findings · Follow the journey from the upgrade prompt back to the task</b></summary>
+<summary><b>Findings · From the upgrade prompt back to the original task</b></summary>
 
 ![Opening recommendation and flow diagram from the report](assets/report-local/overview.png)
 
 </details>
 
-These excerpts are from a Chinese-language study of AI subscriptions across web and mobile, with 32 screens. Prices reflect the pages at capture time. Historical screens illustrate earlier interactions only.
+The Chinese report includes 32 screens, 16 from official sources and 16 from historical iOS sessions on Mobbin. Prices are snapshots. No purchases were made and no conversion data was available.
 
-## 02 · Features
+## 02 · How this compares with Mobbin’s official skills
 
-| Question | What the report gives you |
+| Your task | Where to start |
 | --- | --- |
-| Which products belong in the study? | A sample chosen around a shared task, with reasons for inclusion |
-| Where do the designs differ? | Side-by-side views of the same step, separated by platform |
-| What happens after a tap? | The entry point, action, feedback, return path and any missing steps |
-| Why might it work? | A hypothesis tied to a visible detail and an alternative explanation |
-| What should we change first? | One priority, a test and a stopping rule |
-| Where’s the evidence? | Links from findings to analysis and original screens, grouped by session |
+| Design a subscription page | Use [Mobbin’s official skills](https://github.com/mobbin/skills) to find screens and flows and redesign a page using those references. |
+| Decide which upgrade prompt to change first | Use this skill to compare the same step across products, explain trade-offs and propose a test backed by screenshots. |
 
-## 03 · Why this skill
-
-[Mobbin’s official skills](https://github.com/mobbin/skills) help you find design references and explore flows. This skill takes those examples into a product decision.
-
-The same offer can answer different questions depending on when it appears.
-
-- **Browsing plans** — What do I get for the extra money?
-- **Hitting a limit mid-task** — How long do I have to wait? If I pay now, can I keep writing?
-
-That changes the first line of copy worth testing. Lead with benefits on the plans page. At the limit, try explaining when access resets and what an upgrade unlocks immediately.
+**Why follow the whole flow?** An older Perplexity session shows a successful purchase, then an out-of-credits message. The screens don’t explain why. When testing checkout, verify both that payment went through and that the user could resume the task.
 
 <a id="start-en"></a>
 
-## 04 · Installation
+## 03 · Quick start
 
-1. **Choose a tool.** For local use, [download the project](https://github.com/cathyzhang0905/mobbin-competitor-research/archive/refs/heads/main.zip), unzip it, open `使用指南.html` and select English. For web clients that accept the format, upload the [skill ZIP](https://github.com/cathyzhang0905/mobbin-competitor-research/raw/refs/heads/main/downloads/mobbin-competitor-research.zip).
-2. **Choose your sources.** Attach redacted screenshots or [connect Mobbin MCP](https://docs.mobbin.com/mcp/clients/overview) to search screens and flows.
-3. **Describe the decision.** Adapt one of the prompts below to your product.
+1. **Install the skill.** [Download the project](https://github.com/cathyzhang0905/mobbin-competitor-research/archive/refs/heads/main.zip), unzip it and open `使用指南.html`. Select English and choose your tool. If your web client supports imports, use the [skill ZIP](https://github.com/cathyzhang0905/mobbin-competitor-research/raw/refs/heads/main/downloads/mobbin-competitor-research.zip). [Check requirements](#setup-en)
+2. **Add sources.** Group redacted screens by product, platform and version. Note actions or recording timestamps. Or [connect Mobbin MCP](https://docs.mobbin.com/mcp/clients/overview) to find screens.
+3. **Send this prompt** with your screenshots. Adapt the product and question.
+
+```text
+Use mobbin-competitor-research with only the three sets of plan screenshots I attached.
+We charge by the credit. Can customers tell how many reports they can create each month?
+Compare how each product explains usage. Recommend one change, cite the screens and suggest a test.
+```
+
+<a id="prompts-en"></a>
+
+## 04 · Example prompts
 
 <details>
-<summary>Setup for 9 local tools and requirements for 3 web clients</summary>
+<summary><b>Pricing</b></summary>
 
-Full reports require image understanding, Python 3.10+ and HTML file output. Importing and masking screens requires ffmpeg or Pillow. These are setup instructions. Individual clients have not all been tested.
+```text
+Use mobbin-competitor-research to compare US individual plans for 10 AI products.
+Use authorized Mobbin access for screens. Verify prices on official sites and date each quote.
+Separate web and mobile. Compare benefits, upgrade prompts, trials and renewals.
+If we can launch with one upgrade entry point, where should it go?
+```
 
-**Existing projects**　Run this from the extracted project. Replace the tool ID and project path. The installer preserves differing local copies. Use a Git project root for Kimi Code CLI.
+</details>
+
+<details>
+<summary><b>Onboarding</b></summary>
+
+```text
+Use mobbin-competitor-research to review the screenshots and action notes from three note apps.
+From opening the app to writing the first sentence, which steps can people skip?
+When could we introduce templates with the least interruption?
+```
+
+</details>
+
+<details>
+<summary><b>No search results</b></summary>
+
+```text
+Use mobbin-competitor-research to compare the attached no-results screens.
+Can people edit their query in place? What do the screens show, and what still needs testing?
+```
+
+</details>
+
+<details>
+<summary><b>Your product vs. two competitors</b></summary>
+
+```text
+Use mobbin-competitor-research with only the attached frames and action notes.
+The first set is ours. The other two are competitors.
+After dismissing the upgrade prompt, do people keep their draft and cursor position?
+Pick one change and tell me how to test it.
+```
+
+</details>
+
+## 05 · Inside the report
+
+Each report has four sections. Select a screen reference to see the original.
+
+| Section | Questions it answers |
+| --- | --- |
+| Findings | What should we change first? How will we know it worked? When should we stop? |
+| Comparison | Why these products? How does the same step differ by platform? |
+| Design analysis | Which detail might influence a choice? What could go wrong? What else might explain it? |
+| Product flows | What changed after each action? Could users return? Which steps are missing? |
+
+<a id="setup-en"></a>
+
+## 06 · Setup and compatibility
+
+Your tool must read images, run Python 3.10+ and write HTML. Importing or masking images requires ffmpeg or Pillow. Not every client has been tested.
+
+<details>
+<summary><b>Local setup · Codex, Claude Code, Cursor and six more tools</b></summary>
+
+[Download the project](https://github.com/cathyzhang0905/mobbin-competitor-research/archive/refs/heads/main.zip) and unzip it. In the extracted folder, run the command below with your tool ID and project root. Kimi Code CLI needs a Git root. The installer won’t overwrite a different version.
 
 ```bash
 python3 install.py cursor --project "/path/to/project"
@@ -267,61 +352,27 @@ python3 install.py cursor --project "/path/to/project"
 | [Antigravity IDE](https://antigravity.google/docs/skills/?tab=ide) | `antigravity` | `.agents/skills/` |
 | [Kiro IDE](https://kiro.dev/docs/skills/) | `kiro` | `.kiro/skills/` |
 
-**Web clients**　[ChatGPT](https://help.openai.com/en/articles/20001066-skills-in-chatgpt) · [Claude (Web)](https://support.claude.com/en/articles/12512180-use-skills-in-claude) · [Manus](https://help.manus.im/en/articles/14753565-how-to-share-and-use-skills-in-manus). Check package support in your ChatGPT workspace. Enable code execution and file creation in Claude. Full reports depend on image and script access.
+</details>
+
+<details>
+<summary><b>Web imports · ChatGPT, Claude and Manus</b></summary>
+
+Check [skill ZIP](https://github.com/cathyzhang0905/mobbin-competitor-research/raw/refs/heads/main/downloads/mobbin-competitor-research.zip) support in your workspace. In Claude, enable code execution and file creation.
+
+[ChatGPT](https://help.openai.com/en/articles/20001066-skills-in-chatgpt) · [Claude (Web)](https://support.claude.com/en/articles/12512180-use-skills-in-claude) · [Manus](https://help.manus.im/en/articles/14753565-how-to-share-and-use-skills-in-manus)
 
 </details>
 
-## 05 · Usage
-
-**Membership and pricing**
-
-```text
-Use mobbin-competitor-research to compare US individual plans for 10 AI products.
-Find screens through authorized Mobbin access. Date and verify prices on official sites.
-Separate web and mobile. Compare benefits, upgrade prompts, trials and renewals.
-If we can ship one upgrade entry point, where should it go?
-```
-
-**Onboarding**
-
-```text
-Use mobbin-competitor-research to review these first-run screenshots and action notes from three note apps.
-From opening the app to writing the first sentence, what can people skip?
-When would you introduce templates?
-```
-
-**One feature**
-
-```text
-Use mobbin-competitor-research to compare the attached empty search results.
-If someone mistyped one letter, which design makes it easiest to correct and retry?
-Which actions still need hands-on testing?
-```
-
-**Your product and two competitors**
-
-```text
-Use mobbin-competitor-research with the attachments only. The first set is ours.
-After dismissing the upgrade prompt, can people resume writing?
-Compare draft and cursor retention. Suggest a test that changes just one thing.
-```
-
-## 06 · How it works
-
-Define the decision → Choose products → Check screens and actions → Compare trade-offs → Design a test → Build the report
-
-One offline HTML file, four sections. **Findings → Comparison → Design analysis → Product flows**.
-
 ## 07 · FAQ
 
-**Do I need a Mobbin account?** Your own screenshots work offline. Online search requires authorized access and available quota.
+**Do I need a Mobbin account?** You can use your own screenshots alone. Searching Mobbin requires authorized access and available quota.
 
-**How should I organize the screens?** Group by product, platform, version and session. Number each step and annotate actions or provide recording timestamps.
+**What can one screenshot show?** Controls, copy and layout. A transition needs consecutive screens and a recorded action from one session. Versions stay separate.
 
-**What can one screen tell me?** It shows visible controls, hierarchy and copy. A transition needs consecutive frames and a documented action. Design explanations are hypotheses.
+**Chat only?** A tool that can view images can draft observations. It needs script and file access to build the report.
 
-**What if my tool only supports chat?** Start with written observations. A full report requires image understanding, Python and file creation.
+**Can I get an English report?** Yes. Ask for English or Chinese, or let the skill follow your prompt language.
 
-**Can I share the report?** Print to PDF in a browser. Review embedded screens for privacy and usage rights first. The report follows your request language unless you specify Chinese or English.
+**Can I share it?** Yes, as HTML or a browser-printed PDF. Check privacy and permissions for embedded screenshots first.
 
-Cathy · [Skill instructions](mobbin-competitor-research/SKILL.en.md) · [Interaction analysis](mobbin-competitor-research/references/interaction.en.md) · [Back to top ↑](#zh)
+Cathy · [Skill instructions](mobbin-competitor-research/SKILL.en.md) · [Interaction analysis](mobbin-competitor-research/references/interaction.en.md) · [Back to top ↑](#english)
