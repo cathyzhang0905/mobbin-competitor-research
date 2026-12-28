@@ -258,4 +258,3 @@ def render(r, label, prod, data):
     b+='</section><footer><a href="#top">回到开头 ↑</a></footer></main></div>'
     dialog='<dialog aria-labelledby="caption"><div class="tools"><b id="caption"></b><button id="prev" aria-label="上一张">←</button><button id="next" aria-label="下一张">→</button><button id="zoom">放大</button><button id="close">关闭</button></div><div class="photo"></div></dialog>'
     return f'<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{browser_title}</title><style>{asset("layout.css")}\n{asset("reading.css")}</style></head><body class="{classes}">{b}{dialog}<script>{asset("viewer.js")}</script></body></html>'
-
