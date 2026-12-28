@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 370" width="1060" height="370" role="img" aria-labelledby="title description">
+  <title id="title">At the free usage limit</title>
+  <desc id="description">Both fictional products offer upgrades. Only B shows a reset time. Test whether that helps users plan.</desc>
+  <rect width="1060" height="370" rx="18" fill="#f2f5fc"/>
+  <g font-family="Arial, sans-serif" fill="#161c38">
+    <text x="32" y="50" font-size="26" font-weight="bold">If the reset time is fixed, test showing it next to Upgrade</text>
+    <text x="1026" y="49" text-anchor="end" font-size="18" fill="#536181">2 fictional apps</text>
+    <g transform="translate(30 80)">
+      <rect width="488" height="209" rx="14" fill="white"/>
+      <text x="26" y="40" font-size="18" fill="#52607a">Assistant A</text>
+      <text x="26" y="84" font-size="23" font-weight="bold">Free usage</text>
+      <text x="26" y="119" font-size="19" fill="#394464">Daily limit reached.</text>
+      <rect x="26" y="143" width="436" height="44" rx="8" fill="#0f0eff"/>
+      <text x="244" y="173" text-anchor="middle" font-size="21" fill="white">Upgrade</text>
+    </g>
+    <g transform="translate(542 80)">
+      <rect width="488" height="209" rx="14" fill="white"/>
+      <text x="26" y="40" font-size="18" fill="#52607a">Assistant B</text>
+      <text x="26" y="84" font-size="23" font-weight="bold">Free usage</text>
+      <text x="26" y="119" font-size="19" fill="#394464">Daily limit reached. <tspan fill="#0f0eff" font-weight="bold">Resets tomorrow at 9 AM.</tspan></text>
+      <rect x="26" y="143" width="436" height="44" rx="8" fill="#0f0eff"/>
+      <text x="244" y="173" text-anchor="middle" font-size="21" fill="white">Upgrade</text>
+    </g>
+    <text x="32" y="339" font-size="21"><tspan fill="#0f0eff" font-weight="bold">Test</tspan>　Which group is more likely to know when free access returns?</text>
+  </g>
+</svg>
